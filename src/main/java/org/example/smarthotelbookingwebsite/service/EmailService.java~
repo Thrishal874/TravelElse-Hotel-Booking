@@ -1,0 +1,7 @@
+package org.example.smarthotelbookingwebsite.service;
+
+public interface EmailService {
+    void sendOtpEmail(String toEmail, String otp);
+
+    void sendBookingConfirmationEmail(String toEmail, String bookingDetails, String paymentLink);
+}

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System - Authentication</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --card-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --hover-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="0.5" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .auth-container:hover {
+            box-shadow: var(--hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .auth-header {
+            text-align: center;
+            padding: 40px 40px 20px;
+            position: relative;
+        }
+
+        .auth-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo i {
+            font-size: 36px;
+            color: white;
+        }
+
+        .auth-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            color: #718096;
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        .form-container {
+            padding: 0 40px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            transition: color 0.3s ease;
+        }
+
+        .form-control:focus + .input-icon {
+            color: #667eea;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-outline-primary {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .btn-outline-primary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .toggle-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .otp-section {
+            display: none;
+        }
+
+        .otp-section.show {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .upload-area {
+            border: 2px dashed #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: #e6f3ff;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #a0aec0;
+            margin-bottom: 12px;
+        }
+
+        .file-info {
+            margin-top: 12px;
+            padding: 12px;
+            background: #e6fffa;
+            border-radius: 8px;
+            color: #065f46;
+            display: none;
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: var(--card-shadow);
+        }
+
+        .modal-header {
+            background: var(--success-gradient);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            border: none;
+            padding: 24px;
+        }
+
+        .modal-title {
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 32px 24px;
+        }
+
+        .otp-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .otp-digit {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .otp-digit:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 576px) {
+            .auth-container {
+                margin: 10px;
+                border-radius: 20px;
+            }
+
+            .form-container,
+            .auth-header {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-header">
+        <div class="logo">
+            <i class="fas fa-hotel"></i>
+        </div>
+        <h1 class="auth-title">TravelElse Booking</h1>
+        <p class="auth-subtitle">Your luxury stay awaits</p>
+    </div>
+
+    <div class="form-container">
+        <!-- Sign In Form -->
+        <div id="signin-form" class="form-section active">
+            <h2 style="text-align: center; margin-bottom: 32px; color: #2d3748; font-weight: 700;">Welcome Back</h2>
+
+            <div class="form-group">
+                <label class="form-label" for="emailSignIn">
+                    <i class="fas fa-envelope" style="margin-right: 8px;"></i>Email Address
+                </label>
+                <input type="email" class="form-control" id="emailSignIn" placeholder="Enter your email">
+                <i class="fas fa-envelope input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="passwordSignIn">
+                    <i class="fas fa-lock" style="margin-right: 8px;"></i>Password
+                </label>
+                <input type="password" class="form-control" id="passwordSignIn" placeholder="Enter your password">
+                <i class="fas fa-eye input-icon" id="togglePassword" style="cursor: pointer;"></i>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-login2">
+                <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Sign In
+            </button>
+
+            <div class="toggle-form">
+                <p style="color: #718096; margin-bottom: 8px;">Don't have an account?</p>
+                <a href="#" class="toggle-link" onclick="toggleForm('signup')">Create Account</a>
+            </div>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="signup-form" class="form-section">
+            <h2 style="text-align: center; margin-bottom: 32px; color: #2d3748; font-weight: 700;">Create Account</h2>
+
+            <div class="form-group">
+                <label class="form-label" for="nameSignUp">
+                    <i class="fas fa-user" style="margin-right: 8px;"></i>Full Name
+                </label>
+                <input type="text" class="form-control" id="nameSignUp" placeholder="Enter your full name">
+                <i class="fas fa-user input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="emailSignUp">
+                    <i class="fas fa-envelope" style="margin-right: 8px;"></i>Email Address
+                </label>
+                <input type="email" class="form-control" id="emailSignUp" placeholder="Enter your email">
+                <i class="fas fa-envelope input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="passwordSignUp">
+                    <i class="fas fa-lock" style="margin-right: 8px;"></i>Password
+                </label>
+                <input type="password" class="form-control" id="passwordSignUp" placeholder="Create a password">
+                <i class="fas fa-eye input-icon" id="togglePasswordSignup" style="cursor: pointer;"></i>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-image" style="margin-right: 8px;"></i>Profile Picture
+                </label>
+                <div class="upload-area" onclick="document.getElementById('imageUpload').click()">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <p style="margin: 0; color: #718096;">Click to upload or drag and drop</p>
+                    <small style="color: #a0aec0;">PNG, JPG, JPEG (Max 5MB)</small>
+                </div>
+                <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                <div class="file-info" id="fileInfo">
+                    <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+                    <span id="fileName"></span>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="sendOtp">
+                <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Send Verification Code
+            </button>
+
+            <div class="toggle-form">
+                <p style="color: #718096; margin-bottom: 8px;">Already have an account?</p>
+                <a href="#" class="toggle-link" onclick="toggleForm('signin')">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- OTP Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="success-icon">
+                    <i class="fas fa-shield-alt" style="color: white; font-size: 32px;"></i>
+                </div>
+                <h5 class="modal-title w-100 text-center">Verify Your Email</h5>
+            </div>
+            <div class="modal-body text-center">
+                <p style="color: #718096; margin-bottom: 24px;">We've sent a 6-digit verification code to your email address.</p>
+
+                <div class="form-group">
+                    <label class="form-label" for="otpInput">
+                        <i class="fas fa-key" style="margin-right: 8px;"></i>Verification Code
+                    </label>
+                    <input type="text" class="form-control" id="otpInput" placeholder="Enter 6-digit code" maxlength="6" style="text-align: center; font-size: 18px; letter-spacing: 4px;">
+                </div>
+
+                <button type="button" class="btn btn-primary" id="sign-up-btn2">
+                    <i class="fas fa-check-circle" style="margin-right: 8px;"></i>Verify & Create Account
+                </button>
+
+                <p style="margin-top: 20px; color: #718096; font-size: 14px;">
+                    Didn't receive the code?
+                    <a href="#" style="color: #667eea; text-decoration: none;">Resend Code</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<!-- UI Enhancement Scripts -->
+<script>
+    // Toggle between signin and signup forms
+    function toggleForm(type) {
+        const signinForm = document.getElementById('signin-form');
+        const signupForm = document.getElementById('signup-form');
+
+        if (type === 'signup') {
+            signinForm.classList.remove('active');
+            signupForm.classList.add('active');
+        } else {
+            signupForm.classList.remove('active');
+            signinForm.classList.add('active');
+        }
+    }
+
+    // Password visibility toggle
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        const passwordInput = document.getElementById('passwordSignIn');
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+
+    document.getElementById('togglePasswordSignup').addEventListener('click', function() {
+        const passwordInput = document.getElementById('passwordSignUp');
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+
+    // File upload handling
+    document.getElementById('imageUpload').addEventListener('change', function() {
+        const file = this.files[0];
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+
+        if (file) {
+            fileName.textContent = file.name;
+            fileInfo.style.display = 'block';
+        }
+    });
+
+    // Drag and drop functionality
+    const uploadArea = document.querySelector('.upload-area');
+
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', function() {
+        this.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            document.getElementById('imageUpload').files = files;
+            const event = new Event('change');
+            document.getElementById('imageUpload').dispatchEvent(event);
+        }
+    });
+
+    // OTP input formatting
+    document.getElementById('otpInput').addEventListener('input', function() {
+        let value = this.value.replace(/\D/g, '');
+        if (value.length > 6) value = value.substr(0, 6);
+        this.value = value;
+    });
+
+    // Input field animations
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+    });
+
+    // Loading states for buttons
+    function setButtonLoading(buttonId, loading) {
+        const button = document.getElementById(buttonId);
+        const icon = button.querySelector('i');
+
+        if (loading) {
+            button.disabled = true;
+            icon.className = 'fas fa-spinner fa-spin';
+            button.style.opacity = '0.8';
+        } else {
+            button.disabled = false;
+            button.style.opacity = '1';
+            // Reset original icon based on button
+            if (buttonId === 'btn-login2') {
+                icon.className = 'fas fa-sign-in-alt';
+            } else if (buttonId === 'sendOtp') {
+                icon.className = 'fas fa-paper-plane';
+            } else if (buttonId === 'sign-up-btn2') {
+                icon.className = 'fas fa-check-circle';
+            }
+        }
+    }
+</script>
+
+<!-- Your original JavaScript functions -->
+<script>
+    $(document).ready(function () {
+
+        $("#sendOtp").click(function () {
+            setButtonLoading('sendOtp', true);
+
+            let email = $("#emailSignUp").val().trim();
+            let username = $("#nameSignUp").val().trim();
+            let password = $("#passwordSignUp").val().trim();
+
+            if (!username || !email || !password) {
+                alert("All fields are required!");
+                setButtonLoading('sendOtp', false);
+                return;
+            }
+
+            $.ajax({
+                url: "http://localhost:8080/api/v1/user/send-otp",
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    "email": email
+                }),
+                success: (res) => {
+                    setButtonLoading('sendOtp', false);
+                    console.log(res);
+                    if (res.statusCode === 200) {
+                        $('#staticBackdrop').modal('show');
+                        console.log("OTP sent successfully");
+                    } else {
+                        alert("Failed: " + (res.message || "Unknown error"));
+                    }
+                },
+                error: (error) => {
+                    setButtonLoading('sendOtp', false);
+                    console.error(error);
+                    alert("Email already exists");
+                }
+            });
+        });
+
+        $("#sign-up-btn2").click(function () {
+            setButtonLoading('sign-up-btn2', true);
+
+            let username = $("#nameSignUp").val().trim();
+            let email = $("#emailSignUp").val().trim();
+            let password = $("#passwordSignUp").val().trim();
+            let otp = $("#otpInput").val().trim();
+            let imageInput = $("#imageUpload")[0];
+            let fileName = imageInput.files.length > 0 ? imageInput.files[0].name : null;
+            console.log(otp);
+
+            if (!username || !email || !password || !otp || !fileName) {
+                alert("All fields are required!");
+                setButtonLoading('sign-up-btn2', false);
+                return;
+            }
+
+            $.ajax({
+                url: "http://localhost:8080/api/v1/user/register/" + otp,
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    "username": username,
+                    "email": email,
+                    "password": password,
+                    "role": "USER",
+                    "profileImage": fileName
+                }),
+                success: (res) => {
+                    setButtonLoading('sign-up-btn2', false);
+                    localStorage.setItem("email", email);
+                    console.log(res);
+                    if (res.statusCode === 201) {
+                        console.log("Registration successful");
+                        window.location.href = "Login.html";
+                        alert("Registration successful");
+                    } else {
+                        alert("Failed: " + (res.message || "Unknown error"));
+                    }
+                },
+                error: (error) => {
+                    setButtonLoading('sign-up-btn2', false);
+                    console.error(error);
+                    alert("Something went wrong");
+                }
+            });
+        });
+
+        $("#btn-login2").click(function (e) {
+            e.preventDefault();
+            setButtonLoading('btn-login2', true);
+
+            let email = $("#emailSignIn").val().trim();
+            let password = $("#passwordSignIn").val().trim();
+
+            if (!email || !password) {
+                alert("Email and Password are required!");
+                setButtonLoading('btn-login2', false);
+                return;
+            }
+
+            $.ajax({
+                url: "http://localhost:8080/api/v1/auth/authenticate",
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({ email, password }),
+                success: function (res) {
+                    setButtonLoading('btn-login2', false);
+                    localStorage.setItem("jwtToken", res.data.token);
+
+                    if (res.message === "Success" && res.data && res.data.token) {
+                        console.log("Login successful");
+                        localStorage.setItem("token", res.data.token);
+                        localStorage.setItem("role", res.data.role);
+                        console.log(res.data.role);
+                        console.log(res.data.token);
+                        let userRole = res.data.role;
+                        console.log("User Role:", userRole);
+
+                        if (userRole === "ADMIN") {
+                            localStorage.setItem("email", email);
+                            window.location.href = "AdminDashBoard.html";
+                        } else if (userRole === "USER") {
+                            localStorage.setItem("email", email);
+                            window.location.href = "CustomerDashboard.html";
+                        } else if (userRole === "Manager") {
+                            localStorage.setItem("email", email);
+                            window.location.href = "ManagerDashBoard.html";
+                        } else {
+                            alert("Invalid role. Please contact support.");
+                        }
+                    } else {
+                        alert("Login failed: " + (res.message || "Unknown error"));
+                    }
+                },
+                error: function (xhr, status, error) {
+                    setButtonLoading('btn-login2', false);
+                    console.error("Error:", xhr.responseText || error);
+                    alert("Invalid credentials or server error. Please try again.");
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
