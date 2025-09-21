@@ -5,576 +5,463 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Hotel </title>
+    <title>Hotel Details</title>
 
-    <!--
-      - favicon
-    -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
 
-    <!--
-      - custom css link
-    -->
-    <link rel="stylesheet" href="css/hotelSearch.css">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-    <!--
-      - google font link
-    -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
-            rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        .logo-hotel {
-            width: 300px;
-            height: 53px;
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --info: #0dcaf0;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
         }
 
-        ol, ul {
-            padding-left: 0rem;
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            position: relative;
         }
 
-        .btnn {
-            background-color: #0d6efd;
-            color: white;
-            border-radius: 15px;
-            padding: 10px 20px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            margin: 4px 2px;
-            cursor: pointer;
-        }
-        .btnn-write{
-            background-color: #0d6efd;
-            color: white;
-            border-radius: 7px;
-            padding: 6px 11px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 10px;
-            margin: 4px 2px;
-            cursor: pointer;
+        body::before {
+            content: '';
             position: absolute;
-            right: 20px;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.97));
+            z-index: -1;
         }
 
-        .btnn:hover {
-            background-color: transparent;
-            border: solid 1px #0a0d14;
-            color: black;
+        .navbar-brand h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
         }
-        .btnn-write:hover {
-            background-color: transparent;
-            border: solid 1px #0a0d14;
-            color: black;
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+            border-radius: 15px;
         }
+
+        .search-section {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: -75px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .hotel-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .room-image {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .hotel-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 60px 0;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .review-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
         .star-rating i {
-            color: gray;
+            color: #ddd;
             cursor: pointer;
+            transition: color 0.2s;
         }
 
         .star-rating .checked {
             color: orange;
         }
+
+        .btn-custom {
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-write {
+            background-color: var(--primary);
+            color: white;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-write:hover {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+
+            .search-section {
+                margin-top: -50px;
+            }
+        }
     </style>
 </head>
 
-<body id="top">
-
-<!--
-  - #HEADER
--->
-
-<header class="header" data-header>
-
-    <div class="overlay" data-overlay></div>
-
-    <div class="header-top">
+<body>
+<!-- Header -->
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
         <div class="container">
-
-            <a href="tel:+01123456790" class="helpline-box">
-
-                <div class="icon-box">
-                    <ion-icon name="call-outline"></ion-icon>
-                </div>
-
-                <div class="wrapper">
-                    <p class="helpline-title">For Further Inquires :</p>
-
-                    <p class="helpline-number">+01 (123) 4567 90</p>
-                </div>
-
+            <a class="navbar-brand" href="CustomerDashboard.html">
+                <h1>TravelElse</h1>
             </a>
 
-            <a href="CustomerDashboard.html" class="logo logo-hotel">
-                <img src="./assets/images/HotelLogo.png" alt="Tourly logo" class="logo-hotel">
-            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <div class="header-btn-group">
-
-                <button class="search-btn" aria-label="Search">
-                    <ion-icon name="search"></ion-icon>
-                </button>
-
-                <button class="nav-open-btn" aria-label="Open Menu" data-nav-open-btn>
-                    <ion-icon name="menu-outline"></ion-icon>
-                </button>
-
-            </div>
-
-        </div>
-    </div>
-
-    <div class="header-bottom">
-        <div class="container">
-
-            <ul class="social-list">
-
-                <li>
-                    <a href="#" class="social-link">
-                        <ion-icon name="logo-facebook"></ion-icon>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#" class="social-link">
-                        <ion-icon name="logo-twitter"></ion-icon>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#" class="social-link">
-                        <ion-icon name="logo-youtube"></ion-icon>
-                    </a>
-                </li>
-
-            </ul>
-
-            <nav class="navbar" data-navbar>
-
-                <div class="navbar-top">
-
-                    <a href="#" class="logo">
-                        <img src="./assets/images/logo-blue.svg" alt="Tourly logo">
-                    </a>
-
-                    <button class="nav-close-btn" aria-label="Close Menu" data-nav-close-btn>
-                        <ion-icon name="close-outline"></ion-icon>
-                    </button>
-
-                </div>
-
-                <ul class="navbar-list">
-
-                    <li>
-                        <a href="CustomerDashboard.html" class="navbar-link" data-nav-link>home</a>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="CustomerDashboard.html">Home</a>
                     </li>
-
-                    <li>
-                        <a href="#" class="navbar-link" data-nav-link>about us</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
                     </li>
-
-                    <li>
-                        <a href="#destination" class="navbar-link" data-nav-link>Stays</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stays">Stays</a>
                     </li>
-
-                    <!-- <li>
-                      <a href="#package" class="navbar-link" data-nav-link></a>
-                    </li> -->
-
-
-                    <li>
-                        <a href="#contact" class="navbar-link" data-nav-link>contact us</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact Us</a>
                     </li>
-
                 </ul>
 
-            </nav>
-
-            <button class="btn btn-primary" onclick="logout()">Log Out</button>
-
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-primary" onclick="logout()">Log Out</button>
+                </div>
+            </div>
         </div>
-    </div>
-
+    </nav>
 </header>
 
-
-<main>
-    <article>
-
-        <!--
-          - #HERO
-        -->
-
-        <section class="hero" id="home">
-            <div class="container">
-
-                <h2 class="h1 hero-title">Journey to explore Sri Lanka</h2>
-
-                <p class="hero-text">
-                    Discover the breathtaking beauty of Sri Lanka, where golden beaches, lush mountains, and rich
-                    heritage await. Whether you're seeking adventure, relaxation, or cultural experiences, your perfect
-                    getaway starts here
-                </p>
-
-                <div class="btn-group">
-                    <button class="btn btn-primary">Learn more</button>
-
-                    <button class="btn btn-primary" onclick="logout()">Log Out</button>
-                </div>
-
+<div class="container my-4">
+    <!-- Hero Section -->
+    <section class="hero-section mb-5" id="home">
+        <div class="container text-center">
+            <h2 class="display-4 fw-bold mb-4">Discover Your Perfect Stay</h2>
+            <p class="lead mb-4">Experience luxury and comfort with our handpicked selection of hotels. Find the perfect accommodation for your journey.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary btn-lg">Explore More</button>
+                <button class="btn btn-outline-light btn-lg" onclick="logout()">Log Out</button>
             </div>
-        </section>
+        </div>
+    </section>
 
-
-        <!--
-          - #TOUR SEARCH
-        -->
-
-        <section class="tour-search">
-            <div class="container">
-
-                <form action="" class="tour-search-form">
-
-                    <div class="input-wrapper">
-                        <label for="destination" class="input-label">Search Destination*</label>
-
-                        <input type="text" name="destination" id="destination" required placeholder="Enter Destination"
-                               class="input-field">
-                    </div>
-
-                    <div class="input-wrapper">
-                        <label for="people" class="input-label">Room Type*</label>
-
-                        <select name="people" id="people" required class="input-field">
-                            <option value="" disabled selected>Select Room Type............</option>
-                            <option value="single">single</option>
-                            <option value="double">double</option>
-                            <option value="suite">suite</option>
-                        </select>
-                    </div>
-
-
-                    <div class="input-wrapper">
-                        <label for="checkin" class="input-label">Checkin Date**</label>
-
-                        <input type="date" name="checkin" id="checkin" required class="input-field">
-                    </div>
-
-                    <div class="input-wrapper">
-                        <label for="checkout" class="input-label">Checkout Date*</label>
-
-                        <input type="date" name="checkout" id="checkout" required class="input-field">
-                    </div>
-
-                    <button type="submit" class="btn btn-secondary">Search now</button>
-
-                </form>
-
+    <!-- Search Section -->
+    <section class="search-section mb-5">
+        <form class="tour-search-form row g-3">
+            <div class="col-md-3">
+                <label for="destination" class="form-label">Search Destination*</label>
+                <input type="text" class="form-control" id="destination" placeholder="Enter Destination" required>
             </div>
-        </section>
-
-        <div class="HotelContainer m-5 ">
-
-            <h3 class="h3 text-center hero-title" id="HotelName" style="color: black">Journey to explore Sri Lanka</h3>
-
-            <div class="HotelContainerHeader">
-                <div class="grid text-center d-flex justify-content-center flex-wrap" id="roomImages">
-                    <div class="g-col-4">
-                        <img src="assets/images/travller.jpeg" class="img-thumbnail" alt="..."
-                             style="height: 200px;width: 200px">
-                    </div>
-                    <div class="g-col-4">
-                        <img src="assets/images/travller.jpeg" class="img-thumbnail" alt="..."
-                             style="height: 200px;width: 200px">
-                    </div>
-                    <div class="g-col-4">
-                        <img src="assets/images/travller.jpeg" class="img-thumbnail" alt="..."
-                             style="height: 200px;width: 200px">
-                    </div>
-                    <div class="g-col-4">
-                        <img src="assets/images/travller.jpeg" class="img-thumbnail" alt="..."
-                             style="height: 200px;width: 200px">
-                    </div>
-                </div>
+            <div class="col-md-2">
+                <label for="people" class="form-label">Room Type*</label>
+                <select class="form-select" id="people" required>
+                    <option value="" disabled selected>Select Room Type</option>
+                    <option value="single">Single</option>
+                    <option value="double">Double</option>
+                    <option value="suite">Suite</option>
+                </select>
             </div>
-            <p class="mt-4 fw-lighter text-center">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil enim architecto,<br> voluptatibus nobis
-                explicabo exercitationem aliquid voluptate quibusdam! Fuga facere quisquam sit quia culpa optio rerum
-                quis est architecto fugiat.
-            </p>
+            <div class="col-md-2">
+                <label for="checkin" class="form-label">Check-in Date*</label>
+                <input type="date" class="form-control" id="checkin" required>
+            </div>
+            <div class="col-md-2">
+                <label for="checkout" class="form-label">Check-out Date*</label>
+                <input type="date" class="form-control" id="checkout" required>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Search now</button>
+            </div>
+        </form>
+    </section>
 
-            <div class="ReviewContainer d-flex justify-content-center flex-wrap mt-5">
-                <div class="card me-5 " style="width: 18rem;">
-                    <div class="card-body d-flex flex-column justify-content-center">
-                        <h5 class="card-title text-center">Reviews</h5>
-                        <p class="card-text">Enter Your Experience & View Reviews</p>
-                        <button class="btnn" type="button" data-bs-toggle="offcanvas"
-                                data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">View Reviews
+    <!-- Hotel Details Section -->
+    <div class="section-container">
+        <h3 class="text-center mb-4" id="HotelName">Hotel Name</h3>
+
+        <!-- Room Images -->
+        <div class="row mb-4" id="roomImages">
+            <div class="col-md-3 col-6 mb-3">
+                <img src="assets/images/travller.jpeg" class="img-fluid room-image" alt="Room image">
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <img src="assets/images/travller.jpeg" class="img-fluid room-image" alt="Room image">
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <img src="assets/images/travller.jpeg" class="img-fluid room-image" alt="Room image">
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <img src="assets/images/travller.jpeg" class="img-fluid room-image" alt="Room image">
+            </div>
+        </div>
+
+        <p class="text-center mb-4">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil enim architecto, voluptatibus nobis
+            explicabo exercitationem aliquid voluptate quibusdam! Fuga facere quisquam sit quia culpa optio rerum
+            quis est architecto fugiat.
+        </p>
+
+        <!-- Reviews and Map Section -->
+        <div class="row mt-5">
+            <div class="col-lg-6 mb-4">
+                <div class="card review-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Guest Reviews</h5>
+                        <p class="card-text">Share your experience and read what other guests have to say</p>
+                        <button class="btn-custom" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight">
+                            View Reviews
+                        </button>
+                        <button class="btn-write ms-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                            Write a Review
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight"
-                     aria-labelledby="offcanvasRightLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="offcanvasRightLabel">Gust Reviews</h5>
-<!--                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>-->
-
-                        <button class="btnn-write"  data-bs-toggle="modal" data-bs-target="#staticBackdrop" type="button">Write a reviews
-                        </button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <div class="card"id="review-list">
-                            <div class="card-header">
-                                Quote
-                            </div>
-                            <div class="card-body">
-                                <blockquote class="blockquote mb-0">
-                                    <p>A well-known quote, contained in a blockquote element.</p>
-                                    <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source
-                                        Title</cite></footer>
-                                </blockquote>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal -->
-                <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h1 class="modal-title fs-5" id="staticBackdropLabel">Reviews</h1>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
-
-                                <div class="input-group">
-                                    <span class="input-group-text" >Write Your Comment</span>
-                                    <textarea class="form-control" id="ReviewComment" aria-label="With textarea"></textarea>
-                                </div>
-
-                                <h3 class="mt-3">Review Rating:</h3>
-                                <div class="star-rating" id="star-rating">
-                                    <i class="fa fa-star" data-value="1"></i>
-                                    <i class="fa fa-star" data-value="2"></i>
-                                    <i class="fa fa-star" data-value="3"></i>
-                                    <i class="fa fa-star" data-value="4"></i>
-                                    <i class="fa fa-star" data-value="5"></i>
-                                </div>
-                                <input type="hidden" id="ratingValue" value="0">
-
-                            </div>
-
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                <button type="button" id="ReviewSend" class="btn btn-primary">Send</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="MapContainer">
+            <div class="col-lg-6 mb-4">
+                <div class="map-container">
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63371.80392188332!2d79.81500561883568!3d6.921922085302051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae253d10f7a7003%3A0x320b2e4d32d3838d!2sColombo!5e0!3m2!1sen!2slk!4v1743135078141!5m2!1sen!2slk"
-                            width="100%" height="150px" style="border:solid 1px black;" allowfullscreen=""
-                            loading="lazy"
+                            width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
+        </div>
 
-            <div class="availableRooms border-top mt-5">
-                <h4 class="mt-5 fw-bold text-center ">
-                    Available Rooms
-                </h4>
+        <!-- Available Rooms -->
+        <div class="mt-5">
+            <h4 class="text-center mb-4">Available Rooms</h4>
 
-                <table class="table table-hover text-center mt-5">
-                    <thead class="table-primary table-gradient">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-primary">
                     <tr>
                         <th scope="col">Room Type</th>
                         <th scope="col">Price</th>
                         <th scope="col">Room Number</th>
-                        <th scope="col">Booking</th>
-
-                        <!--                        <th scope="col">Your choices</th>-->
-                        <!--                        <th scope="col">Select amount</th>-->
+                        <th scope="col">Action</th>
                     </tr>
                     </thead>
-                    <tbody class="table-group-divider" id="roomTable">
-
+                    <tbody id="roomTable">
                     </tbody>
                 </table>
-
             </div>
-
-
         </div>
-        <!--
-          - #CTA
-        -->
+    </div>
 
-        <section class="cta" id="contact">
-            <div class="container">
+    <!-- CTA Section -->
+    <section class="cta-section mt-5">
+        <div class="container text-center">
+            <p class="text-info mb-1">Need Assistance?</p>
+            <h2 class="fw-bold mb-3">Ready For Unforgettable Travel</h2>
+            <p class="mb-4 mx-auto" style="max-width: 600px;">
+                Our travel experts are here to help you plan your perfect getaway. Contact us for personalized recommendations and special offers.
+            </p>
+            <button class="btn btn-outline-light btn-lg">Contact Us</button>
+        </div>
+    </section>
+</div>
 
-                <div class="cta-content">
-                    <p class="section-subtitle">Call To Action</p>
+<!-- Review Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasRightLabel">Guest Reviews</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div id="review-list">
+            <!-- Reviews will be loaded here -->
+        </div>
+    </div>
+</div>
 
-                    <h2 class="h2 section-title">Ready For Unforgatable Travel. Remember Us!</h2>
-
-                    <p class="section-text">
-                        Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque
-                        laudantium. Sit ornare
-                        mollitia tenetur, aptent.
-                    </p>
+<!-- Review Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Write a Review</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="ReviewComment" class="form-label">Your Comment</label>
+                    <textarea class="form-control" id="ReviewComment" rows="3"></textarea>
                 </div>
 
-                <button class="btn btn-secondary">Contact Us !</button>
-
+                <div class="mb-3">
+                    <label class="form-label">Rating</label>
+                    <div class="star-rating" id="star-rating">
+                        <i class="fa fa-star" data-value="1"></i>
+                        <i class="fa fa-star" data-value="2"></i>
+                        <i class="fa fa-star" data-value="3"></i>
+                        <i class="fa fa-star" data-value="4"></i>
+                        <i class="fa fa-star" data-value="5"></i>
+                    </div>
+                    <input type="hidden" id="ratingValue" value="0">
+                </div>
             </div>
-        </section>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="ReviewSend" class="btn btn-primary">Submit Review</button>
+            </div>
+        </div>
+    </div>
+</div>
 
-    </article>
-</main>
-
-
-<!--
-  - #FOOTER
--->
-
-<footer class="footer">
-
-    <div class="footer-top">
-        <div class="container">
-
-            <div class="footer-brand">
-
-                <a href="#" class="logo">
-                    <img src="./assets/images/HotelLogo.png" alt="Tourly logo">
-                </a>
-
-                <p class="footer-text">
-                    Urna ratione ante harum provident, eleifend, vulputate molestiae proin fringilla, praesentium magna
-                    conubia
-                    at
-                    perferendis, pretium, aenean aut ultrices.
+<!-- Footer -->
+<footer class="mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h3 class="text-white mb-3">TravelElse</h3>
+                <p class="text-light">
+                    Providing exceptional hotel booking experiences with a wide selection of properties across Sri Lanka.
                 </p>
-
             </div>
 
-            <div class="footer-contact">
-
-                <h4 class="contact-title">Contact Us</h4>
-
-                <p class="contact-text">
-                    Feel free to contact and reach us !!
-                </p>
-
-                <ul>
-
-                    <li class="contact-item">
-                        <ion-icon name="call-outline"></ion-icon>
-
-                        <a href="tel:+01123456790" class="contact-link">+01 (123) 4567 90</a>
+            <div class="col-lg-4 mb-4">
+                <h4 class="text-white mb-3">Contact Us</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-phone me-2 text-light"></i>
+                        <a href="tel:+01123456790" class="text-light text-decoration-none">+01 (123) 4567 90</a>
                     </li>
-
-                    <li class="contact-item">
-                        <ion-icon name="mail-outline"></ion-icon>
-
-                        <a href="mailto:info.tourly.com" class="contact-link">SmartHotelBooking@gmail.com</a>
+                    <li class="mb-2">
+                        <i class="fas fa-envelope me-2 text-light"></i>
+                        <a href="mailto:info.tourly.com" class="text-light text-decoration-none">TravelElse@gmail.com</a>
                     </li>
-
-                    <li class="contact-item">
-                        <ion-icon name="location-outline"></ion-icon>
-
-                        <address>Sri Lanka</address>
+                    <li>
+                        <i class="fas fa-map-marker-alt me-2 text-light"></i>
+                        <span class="text-light">Sri Lanka</span>
                     </li>
-
                 </ul>
-
             </div>
 
-            <div class="footer-form">
-
-                <p class="formm-text">
-                    Subscribe our newsletter for more update & news !!
-                </p>
-
-                <form action="" class="form-wrapper">
-                    <input type="email" name="email" class="input-field" placeholder="Enter Your Email" required>
-
-                    <button type="submit" class="btn btn-secondary">Subscribe</button>
+            <div class="col-lg-4 mb-4">
+                <h4 class="text-white mb-3">Newsletter</h4>
+                <p class="text-light">Subscribe for updates and offers</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter Your Email" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
                 </form>
-
             </div>
+        </div>
 
+        <hr class="my-4 bg-light">
+
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-light mb-0">&copy; 2025 TravelElse. All rights reserved</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">Privacy</a></li>
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">Terms</a></li>
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+                </ul>
+            </div>
         </div>
     </div>
-
-    <div class="footer-bottom">
-        <div class="container">
-
-            <p class="copyright">
-                &copy; 2025 <a href="">Smart Hotel Booking</a>. All rights reserved
-            </p>
-
-            <ul class="footer-bottom-list">
-
-                <li>
-                    <a href="#" class="footer-bottom-link">Privacy Policy</a>
-                </li>
-
-                <li>
-                    <a href="#" class="footer-bottom-link">Term & Condition</a>
-                </li>
-
-                <li>
-                    <a href="#" class="footer-bottom-link">FAQ</a>
-                </li>
-
-            </ul>
-
-        </div>
-    </div>
-
 </footer>
 
-
-<a href="#top" class="go-top" data-go-top>
-    <ion-icon name="chevron-up-outline"></ion-icon>
-</a>
-
-
-<!--
-  - custom js link
--->
-<script src="js/CustomerDashboard.js"></script>
-
-<!--
-  - ionicon link
--->
+<!-- Bootstrap & jQuery JS -->
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-        crossorigin="anonymous"></script>
+
+<!-- Your existing JavaScript code -->
 <script>
     $(document).ready(function () {
-
         let token = localStorage.getItem("jwtToken");
 
         if (!token) {
-            alert("You are not logged in!");
+            alert("Please log in!");
             window.location.href = "login.html";
             return;
         }
@@ -643,32 +530,35 @@
                     let roomPrice = days * room.price;
 
                     $("#roomImages").append(`
-                <div class="g-col-4 m-3">
-                    <img src="assets/images/${room.image1}" class="img-thumbnail" alt="..." style="height: 200px;width: 200px">
-                </div>
-                <div class="g-col-4 m-3">
-                    <img src="assets/images/${room.image2}" class="img-thumbnail" alt="..." style="height: 200px;width: 200px">
-                </div>
-                <div class="g-col-4 m-3">
-                    <img src="assets/images/${room.image3}" class="img-thumbnail" alt="..." style="height: 200px;width: 200px">
-                </div>
-            `);
+                            <div class="col-md-3 col-6 mb-3">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU_SQkAAesfKdvTUDM8GoMzzGmczqDxrZL4w&s" class="img-fluid room-image" alt="Room image">
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <img src="https://image-tc.galaxy.tf/wijpeg-eky8ijvwfl305ds1l6s1z4j1o/orchid-hotel-executive-room-with-view_standard.jpg?crop=107%2C0%2C1707%2C1280" class="img-fluid room-image" alt="Room image">
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFfDJFkB42WNCdlgpMPsKs8Qsdc_R9L_ExKg&s" class="img-fluid room-image" alt="Room image">
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8GpZ1hSLfYYcM-txTowyJ-nfUMfSRq5Nxcg&s" class="img-fluid room-image" alt="Room image">
+                            </div>
+                        `);
 
                     $("#roomTable").append(`
-                <tr>
-                    <td>${room.roomType}</td>
-                    <td>${roomPrice}</td>
-                    <td>${room.roomNumber}</td>
-                    <td>
-                        <button style="padding: 4px 12px" class="btn btn-primary" onclick="bookRoom(${room.id})">Book Now</button>
-                    </td>
-
-                </tr>
-            `);
+                            <tr>
+                                <td>${room.roomType}</td>
+                                <td>${roomPrice} LKR</td>
+                                <td>${room.roomNumber}</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm" onclick="bookRoom(${room.id})">Book Now</button>
+                                </td>
+                            </tr>
+                        `);
                 });
                 localStorage.removeItem("people");
             }
         });
+
         $.ajax({
             url: "http://localhost:8080/api/v1/hotel/getAll",
             method: "GET",
@@ -686,6 +576,7 @@
                 )
             }
         });
+
         $('#offcanvasRight').on('shown.bs.offcanvas', function () {
             $.ajax({
                 url: "http://localhost:8080/api/v1/review/getAll",
@@ -702,11 +593,9 @@
                     console.log(filteredHotelReviews);
                     $("#review-list").empty();
 
-
-
                     filteredHotelReviews.forEach(review => {
-                         console.log(review.userId)
-                       let ID = review.userId
+                        console.log(review.userId)
+                        let ID = review.userId
                         $.ajax({
                             url:`http://localhost:8080/api/v1/user/getName/${ID}`,
                             method: "GET",
@@ -716,25 +605,23 @@
                             contentType: "application/json",
                             success: (res) => {
                                 console.log(res.data);
-                              let UserName   = res.data.username;
+                                let UserName = res.data.username;
 
                                 let reviewHtml = `
-                    <div class="card mb-3">
-                        <div class="card-header">
-                            <strong>${UserName}</strong>
-                        </div>
-                        <div class="card-body">
-                            <blockquote class="blockquote mb-0">
-                                <p style="font-size: 17px" class="fw-lighter">${review.comment}</p>  <!-- Review comment -->
-                                <footer class="blockquote-footer">Rated: ${review.rating} ★</footer>
-                            </blockquote>
-                        </div>
-                    </div>
-                `;
+                                        <div class="card mb-3">
+                                            <div class="card-body">
+                                                <h6 class="card-title">${UserName}</h6>
+                                                <div class="mb-2">
+                                                    ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}
+                                                </div>
+                                                <p class="card-text">${review.comment}</p>
+                                                <small class="text-muted">${new Date(review.reviewDate).toLocaleDateString()}</small>
+                                            </div>
+                                        </div>
+                                    `;
                                 $("#review-list").append(reviewHtml);
                             }
-                        })
-
+                        });
                     });
                 },
                 error: (error) => {
@@ -743,20 +630,22 @@
                 }
             });
         });
+
         $('#star-rating i').on('click', function() {
             console.log("Star clicked");
             let rating = $(this).data('value');
-            $('#ratingValue').val(rating); // Store the selected rating
+            $('#ratingValue').val(rating);
             console.log(rating)
-            // Update star colors
+
             $('#star-rating i').each(function(index) {
                 if (index < rating) {
-                    $(this).addClass('checked'); // Highlight stars up to the selected rating
+                    $(this).addClass('checked');
                 } else {
-                    $(this).removeClass('checked'); // Remove highlighting from remaining stars
+                    $(this).removeClass('checked');
                 }
             });
         });
+
         $("#ReviewSend").click(function() {
             $.ajax({
                 url: "http://localhost:8080/api/v1/review/save",
@@ -785,16 +674,15 @@
         });
     });
 
-        function bookRoom(roomId) {
+    function bookRoom(roomId) {
         window.location.href = 'Booking.html?roomId=' + roomId;
     }
+
     function logout() {
         localStorage.removeItem("jwtToken");
         alert("Logged out successfully");
         window.location.href = "Login.html";
     }
-
 </script>
 </body>
-
 </html>

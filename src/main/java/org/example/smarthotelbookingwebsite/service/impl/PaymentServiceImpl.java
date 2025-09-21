@@ -1,8 +1,6 @@
 package org.example.smarthotelbookingwebsite.service.impl;
 
-import org.example.smarthotelbookingwebsite.controller.PayHereUtil;
 import org.example.smarthotelbookingwebsite.dto.PaymentDTO;
-import org.example.smarthotelbookingwebsite.dto.PaymentResponse;
 import org.example.smarthotelbookingwebsite.entity.Booking;
 import org.example.smarthotelbookingwebsite.entity.Payment;
 import org.example.smarthotelbookingwebsite.repo.BookingRepository;
@@ -15,12 +13,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigInteger;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.text.DecimalFormat;
 import java.util.List;
 
 
@@ -94,10 +86,10 @@ public class PaymentServiceImpl implements PaymentService {
 
 
 
-   // public static PaymentResponse createPayment(PaymentDTO paymentDTO) {
+    // public static PaymentResponse createPayment(PaymentDTO paymentDTO) {
 
 
-      //  System.out.println(paymentDTO);
+    //  System.out.println(paymentDTO);
 //        String payhereUrl = "https://sandbox.payhere.lk/pay/checkout?" +
 //                "merchant_id=" + paymentDTO.getMerchantId() +
 //                "&return_url=" + paymentDTO.getReturnUrl() +

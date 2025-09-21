@@ -8,3 +8,4 @@ public interface EmailService {
     @Async
     void sendBookingConfirmationEmail(String toEmail, String bookingDetails, String paymentLink);
 }
+

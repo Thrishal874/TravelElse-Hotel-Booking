@@ -1,6 +1,5 @@
 package org.example.smarthotelbookingwebsite.service.impl;
 
-import org.example.smarthotelbookingwebsite.dto.HotelDto;
 import org.example.smarthotelbookingwebsite.dto.RoomDTO;
 import org.example.smarthotelbookingwebsite.entity.Hotel;
 import org.example.smarthotelbookingwebsite.entity.Room;
@@ -17,7 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -34,7 +32,7 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     public void save(RoomDTO roomDTO) {
-       roomRepository.save(modelMapper.map(roomDTO,Room.class));
+        roomRepository.save(modelMapper.map(roomDTO,Room.class));
     }
 
     @Override

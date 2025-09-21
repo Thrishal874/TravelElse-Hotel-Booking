@@ -1,7 +1,6 @@
 package org.example.smarthotelbookingwebsite.controller;
 
 import org.example.smarthotelbookingwebsite.dto.*;
-import org.example.smarthotelbookingwebsite.service.AuthService;
 import org.example.smarthotelbookingwebsite.service.impl.AuthServiceImpl;
 import org.example.smarthotelbookingwebsite.service.impl.UserServiceImpl;
 import org.example.smarthotelbookingwebsite.util.JwtUtil;
@@ -33,6 +32,7 @@ public class AuthController {
 
     @PostMapping("/authenticate")
     public ResponseEntity<ResponseDTO> authenticate(@RequestBody UserDTO userDTO) {
+
         try {
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(userDTO.getEmail(), userDTO.getPassword()));
@@ -83,4 +83,5 @@ public class AuthController {
 
 
 }
+
 

@@ -1,28 +1,340 @@
-<!-- src/main/resources/templates/paymentSuccess.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment Success</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #3498db;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header h1 i {
+            font-size: 40px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .success-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .success-icon i {
+            font-size: 80px;
+            color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+            border-radius: 50%;
+            padding: 20px;
+            display: inline-block;
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+        }
+
+        .info-section h2 {
+            color: var(--dark);
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-section h2 i {
+            color: var(--secondary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .info-item span {
+            display: block;
+            color: #555;
+            font-size: 18px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .success-icon {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .info-section {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .actions {
+            animation: fadeIn 1.2s ease-out;
+        }
+    </style>
 </head>
 <body>
-<h1>Payment Notification</h1>
-<p>Your payment has been processed successfully.</p>
-<p>Payment ID: <span th:text="${paymentId}"></span></p>
-<p>Transaction ID: <span th:text="${transactionId}"></span></p>
-<p>Amount: <span th:text="${amount}"></span></p>
-<p>Status: <span th:text="${status}"></span></p>
-<p>Payment Method: <span th:text="${paymentMethod}"></span></p>
-<p>Booking ID: <span th:text="${bookingId}"></span></p>
-<p>Booking Date: <span th:text="${bookingDate}"></span></p>
-<p>Check-in Date: <span th:text="${checkInDate}"></span></p>
-<p>Check-out Date: <span th:text="${checkOutDate}"></span></p>
-<p>Customer Name: <span th:text="${customerName}"></span></p>
-<p>Customer Email: <span th:text="${customerEmail}"></span></p>
-<p>Customer Phone: <span th:text="${customerPhone}"></span></p>
-<p>Customer Address: <span th:text="${customerAddress}"></span></p>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-check-circle"></i> Payment Successful</h1>
+        <p>Your payment has been processed successfully</p>
+    </div>
 
-<p></p>
+    <div class="content">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+
+        <div class="info-section">
+            <h2><i class="fas fa-receipt"></i> Payment Details</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Payment ID</strong>
+                    <span th:text="${paymentId}">PAY-123456</span>
+                </div>
+                <div class="info-item">
+                    <strong>Transaction ID</strong>
+                    <span th:text="${transactionId}">TXN-789012</span>
+                </div>
+                <div class="info-item">
+                    <strong>Amount</strong>
+                    <span th:text="${amount}">$150.00</span>
+                </div>
+                <div class="info-item">
+                    <strong>Status</strong>
+                    <span th:text="${status}">Completed</span>
+                </div>
+                <div class="info-item">
+                    <strong>Payment Method</strong>
+                    <span th:text="${paymentMethod}">Credit Card</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2><i class="fas fa-calendar-alt"></i> Booking Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Booking ID</strong>
+                    <span th:text="${bookingId}">BK-123456</span>
+                </div>
+                <div class="info-item">
+                    <strong>Booking Date</strong>
+                    <span th:text="${bookingDate}">2023-10-15</span>
+                </div>
+                <div class="info-item">
+                    <strong>Check-in Date</strong>
+                    <span th:text="${checkInDate}">2023-10-20</span>
+                </div>
+                <div class="info-item">
+                    <strong>Check-out Date</strong>
+                    <span th:text="${checkOutDate}">2023-10-25</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2><i class="fas fa-user"></i> Customer Details</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Customer Name</strong>
+                    <span th:text="${customerName}">John Doe</span>
+                </div>
+                <div class="info-item">
+                    <strong>Customer Email</strong>
+                    <span th:text="${customerEmail}">john.doe@example.com</span>
+                </div>
+                <div class="info-item">
+                    <strong>Customer Phone</strong>
+                    <span th:text="${customerPhone}">+1 234-567-8900</span>
+                </div>
+                <div class="info-item">
+                    <strong>Customer Address</strong>
+                    <span th:text="${customerAddress}">123 Main St, City, Country</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-download"></i> Download Receipt
+            </a>
+            <a href="#" class="btn btn-outline">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for choosing our service. If you have any questions, please contact our support team.</p>
+    </div>
+</div>
 </body>
 </html>

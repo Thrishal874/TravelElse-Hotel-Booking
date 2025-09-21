@@ -5,8 +5,6 @@ import jakarta.validation.Valid;
 import org.example.smarthotelbookingwebsite.dto.ResponseDTO;
 import org.example.smarthotelbookingwebsite.dto.ReviewDTO;
 import org.example.smarthotelbookingwebsite.dto.UserDTO;
-import org.example.smarthotelbookingwebsite.entity.Review;
-import org.example.smarthotelbookingwebsite.entity.User;
 import org.example.smarthotelbookingwebsite.service.ReviewService;
 import org.example.smarthotelbookingwebsite.service.UserService;
 import org.example.smarthotelbookingwebsite.service.impl.ReviewServiceImpl;
@@ -17,9 +15,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("api/v1/review")
@@ -38,9 +33,12 @@ public class ReviewController {
     }
     @PostMapping("/save")
     @PreAuthorize("hasAnyAuthority('USER')")
-    public ResponseEntity<ResponseDTO> saveReview(@RequestBody @Valid ReviewDTO reviewDTO,@RequestHeader("Authorization") String token) {
+    public ResponseEntity<ResponseDTO> saveReview(@RequestBody @Valid ReviewDTO reviewDTO, @RequestHeader("Authorization") String token) {
         System.out.println("date"+reviewDTO.getReviewDate());
         jwtUtil.getUserRoleCodeFromToken(token.substring(7));
+        String email = jwtUtil.getUsernameFromToken(token.substring(7));
+        UserDTO user = userService.getUserByEmail(email);
+        reviewDTO.setUserId(user.getId());
         reviewServiceImpl.save(reviewDTO);
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ResponseDTO(VarList.OK, "Review Saved Successfully", null));
@@ -66,3 +64,4 @@ public class ReviewController {
                 .body(new ResponseDTO(VarList.OK, "Success", reviewService.getAll()));
     }
 }
+

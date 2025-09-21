@@ -1,5 +1,6 @@
 package org.example.smarthotelbookingwebsite.service.impl;
 
+
 import org.example.smarthotelbookingwebsite.service.OtpService;
 import org.springframework.stereotype.Service;
 import java.security.SecureRandom;

@@ -1,5 +1,6 @@
 package org.example.smarthotelbookingwebsite.controller;
 
+
 import org.example.smarthotelbookingwebsite.dto.ResponseDTO;
 import org.example.smarthotelbookingwebsite.entity.Booking;
 import org.example.smarthotelbookingwebsite.service.BookingService;
@@ -30,7 +31,7 @@ public class ManagerBookingController {
     }
     @GetMapping("getAllHotelBookings")
     @PreAuthorize("hasAnyAuthority('Manager')")
-    public ResponseEntity<ResponseDTO> getBookingsByHotel(@RequestParam Long hotelID,@RequestHeader("Authorization") String token) {
+    public ResponseEntity<ResponseDTO> getBookingsByHotel(@RequestParam Long hotelID, @RequestHeader("Authorization") String token) {
 
         System.out.println("Fetching bookings for hotel ID: " + hotelID);
         jwtUtil.getUserRoleCodeFromToken(token.substring(7));

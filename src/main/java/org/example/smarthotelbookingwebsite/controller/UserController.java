@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import org.example.smarthotelbookingwebsite.dto.AuthDTO;
 import org.example.smarthotelbookingwebsite.dto.ResponseDTO;
 import org.example.smarthotelbookingwebsite.dto.UserDTO;
-import org.example.smarthotelbookingwebsite.entity.User;
 import org.example.smarthotelbookingwebsite.service.OtpService;
 import org.example.smarthotelbookingwebsite.service.UserService;
 import org.example.smarthotelbookingwebsite.service.impl.EmailServiceImpl;
@@ -13,13 +12,10 @@ import org.example.smarthotelbookingwebsite.service.impl.UserServiceImpl;
 import org.example.smarthotelbookingwebsite.util.JwtUtil;
 import org.example.smarthotelbookingwebsite.util.VarList;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.Map;
 @CrossOrigin(origins = "http://localhost:63342")
 @RestController
@@ -38,6 +34,32 @@ public class UserController {
         this.otpServiceImpl = otpServiceImpl;
         this.emailServiceImpl = emailServiceImpl;
     }
+    @PostMapping("/register")
+    public ResponseEntity<ResponseDTO> registerUserWithoutOtp(@RequestBody @Valid UserDTO userDTO) {
+        System.out.println("Email: " + userDTO.getEmail());
+        if (userDTO.getProfileImage() == null) {
+            userDTO.setProfileImage("");
+        }
+        int res = userService.saveUser(userDTO);
+        switch (res) {
+            case VarList.Created -> {
+                String token = jwtUtil.generateToken(userDTO);
+                AuthDTO authDTO = new AuthDTO(userDTO.getEmail(),token);
+                return ResponseEntity.status(HttpStatus.CREATED)
+                        .body(new ResponseDTO(VarList.Created, "User registered successfully", authDTO));
+            }
+            case VarList.Not_Acceptable -> {
+                return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE)
+                        .body(new ResponseDTO(VarList.Not_Acceptable, "Email already in use", null));
+            }
+            default -> {
+                return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
+                        .body(new ResponseDTO(VarList.Bad_Gateway, "Registration failed", null));
+            }
+        }
+
+    }
+
     @PostMapping("/register/{otp}")
     public ResponseEntity<ResponseDTO> registerUser(@RequestBody @Valid UserDTO userDTO,
                                                     @PathVariable("otp") String otp) {
@@ -92,7 +114,7 @@ public class UserController {
         }
         String otp = otpServiceImpl.generateOtp(email);
         emailServiceImpl.sendOtpEmail(email, otp);
-        return ResponseEntity.ok(new ResponseDTO(VarList.OK, "OTP sent successfully to " + email, null));
+        return ResponseEntity.ok(new ResponseDTO(VarList.OK, "OTP sent successfully to " + email+" otp : "+otp, null));
     }
     @DeleteMapping(value = "/delete/{email}")
     @PreAuthorize("hasAnyAuthority('ADMIN')")
@@ -138,8 +160,9 @@ public class UserController {
     public ResponseEntity<ResponseDTO> getUserByEmail(@PathVariable String email,@RequestHeader("Authorization") String token) {
         System.out.println("Email: " + email);
         jwtUtil.getUserRoleCodeFromToken(token.substring(7));
+        String emailFromToken = jwtUtil.getUsernameFromToken(token.substring(7));
         return ResponseEntity.status(HttpStatus.OK)
-                .body(new ResponseDTO(VarList.OK, "Success", userService.getUserByEmail(email)));
+                .body(new ResponseDTO(VarList.OK, "Success", userService.getUserByEmail(emailFromToken)));
     }
     @GetMapping("getName/{Id}")
     @PreAuthorize("hasAnyAuthority('USER')")

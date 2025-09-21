@@ -5,6 +5,8 @@ import org.example.smarthotelbookingwebsite.entity.Booking;
 
 import java.util.List;
 
+import java.util.List;
+
 public interface BookingService {
     BookingDTO save(BookingDTO bookingDTO);
 

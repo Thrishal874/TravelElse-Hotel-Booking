@@ -1,9 +1,6 @@
 package org.example.smarthotelbookingwebsite.controller;
 
-import ch.qos.logback.core.model.Model;
-import jakarta.validation.Valid;
 import org.example.smarthotelbookingwebsite.dto.PaymentDTO;
-import org.example.smarthotelbookingwebsite.dto.PaymentResponse;
 import org.example.smarthotelbookingwebsite.dto.ResponseDTO;
 import org.example.smarthotelbookingwebsite.service.impl.PaymentServiceImpl;
 import org.example.smarthotelbookingwebsite.util.VarList;
@@ -15,7 +12,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigInteger;
-import java.net.URI;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.text.DecimalFormat;
@@ -54,8 +50,8 @@ public class PaymentController {
         }
     }
     @GetMapping("/get")
-    public ResponseEntity<ResponseDTO> getPayment( @RequestParam double amount,
-                                                   @RequestParam long bookingId) {
+    public ResponseEntity<ResponseDTO> getPayment(@RequestParam double amount,
+                                                  @RequestParam long bookingId) {
 
         System.out.println("bookingId: " + bookingId);
         System.out.println("amount: " + amount);

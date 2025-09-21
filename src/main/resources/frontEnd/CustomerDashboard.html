@@ -7,674 +7,552 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Hotel Booking</title>
 
-    <!--
-      - favicon
-    -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
-    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <!--
-      - custom css link
-    -->
-    <link rel="stylesheet" href="css/CustomerDashboard.css">
 
-    <!--
-      - google font link
-    -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
-            rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        .logo-hotel {
-            width: 300px;
-            height: 53px;
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --info: #0dcaf0;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
         }
 
-        ol, ul {
-            padding-left: 0rem;
-        }
-        /* Swiper pagination dots positioning */
-        .swiper-pagination {
-            bottom: 10px !important;
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
         }
 
-        /* Add space below Swiper to prevent overlap */
-        .swiper {
-            padding-bottom: 40px;
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.95));
+            z-index: -1;
+        }
+
+        .navbar-brand h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+            border-radius: 15px;
+        }
+
+        .search-section {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: -75px;
+            position: relative;
+            z-index: 100;
+            background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1625&q=80');
+            background-blend-mode: soft-light;
+            background-size: cover;
+        }
+
+        .destination-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .destination-card img {
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            transition: transform 0.3s;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 80px 0;
+            border-radius: 15px;
+        }
+
+        footer {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 60px 0 20px;
+            background-blend-mode: darken;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+
+        .go-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
         }
 
         /* Sidebar Styles */
         .sidebar {
             height: 100%;
-            width: 250px;
+            width: 300px;
             position: fixed;
             top: 0;
-            right: -250px; /* Hide initially */
-            background-color: #f8f9fa;
-            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+            right: -300px;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
             transition: right 0.3s ease;
-            z-index: 1050; /* Ensures it's above other elements */
+            z-index: 1050;
+            overflow-y: auto;
+            background-image: url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1771&q=80');
+            background-blend-mode: soft-light;
+            background-size: cover;
         }
 
-        /* Show Sidebar when open or show class is added */
-        .sidebar.open,
-        .sidebar.show {
+        .sidebar.active {
             right: 0;
         }
 
-        /* Sidebar Header (Profile Section) */
         .sidebar .profile-header {
-            padding: 20px;
+            background: linear-gradient(to right, var(--primary), var(--info));
+            color: white;
+            padding: 30px 20px;
             text-align: center;
         }
 
         .sidebar .profile-header img {
             border-radius: 50%;
-            width: 80px;
-            height: 80px;
+            width: 100px;
+            height: 100px;
             object-fit: cover;
-            margin-bottom: 14px;
-            margin-left: 67px;
-            margin-top: 40px;
+            border: 4px solid white;
+            margin-bottom: 15px;
         }
 
-        /* Sidebar Links/List */
-        .sidebar ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .sidebar ul li {
-            padding: 10px 20px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .sidebar ul li a {
-            display: block;
-            text-decoration: none;
-            color: #333;
-            font-size: 16px;
-            transition: color 0.2s;
-        }
-
-        .sidebar ul li a:hover {
-            color: #007bff;
-        }
-
-        /* Close Button */
         .sidebar .close-btn {
             position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 20px;
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            color: white;
             cursor: pointer;
         }
 
+        .booking-table {
+            font-size: 0.9rem;
+        }
+
+        .booking-table th {
+            background-color: var(--light);
+        }
+
+        .section-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+
+            .search-section {
+                margin-top: -50px;
+            }
+
+            .sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
     </style>
 </head>
 
-<body id="top">
-
-<!--
-  - #HEADER
--->
-
-<header class="header" data-header>
-
-    <div class="overlay" data-overlay></div>
-
-    <div class="header-top">
+<body>
+<!-- Header -->
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
         <div class="container">
-
-            <a href="tel:+01123456790" class="helpline-box">
-
-                <div class="icon-box">
-                    <ion-icon name="call-outline"></ion-icon>
-                </div>
-
-                <div class="wrapper">
-                    <p class="helpline-title">For Further Inquires :</p>
-
-                    <p class="helpline-number">+01 (123) 4567 90</p>
-                </div>
-
+            <a class="navbar-brand" href="CustomerDashboard.html">
+                <h1>TravelElse</h1>
             </a>
 
-            <a href="CustomerDashboard.html" class="logo logo-hotel">
-                <img src="./assets/images/HotelLogo.png" alt="Tourly logo" class="logo-hotel">
-            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <div class="header-btn-group">
-
-                <button class="search-btn" aria-label="Search">
-                    <ion-icon name="search"></ion-icon>
-                </button>
-
-                <button class="nav-open-btn" aria-label="Open Menu" data-nav-open-btn>
-                    <ion-icon name="menu-outline"></ion-icon>
-                </button>
-
-            </div>
-
-        </div>
-    </div>
-
-    <div class="header-bottom">
-        <div class="container">
-
-            <ul class="social-list">
-
-                <li>
-                    <a href="#" class="social-link">
-                        <ion-icon name="logo-facebook"></ion-icon>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#" class="social-link">
-                        <ion-icon name="logo-twitter"></ion-icon>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#" class="social-link">
-                        <ion-icon name="logo-youtube"></ion-icon>
-                    </a>
-                </li>
-
-            </ul>
-
-            <nav class="navbar" data-navbar>
-
-                <div class="navbar-top">
-
-                    <a href="#" class="logo">
-                        <img src="./assets/images/logo-blue.svg" alt="Tourly logo">
-                    </a>
-
-                    <button class="nav-close-btn" aria-label="Close Menu" data-nav-close-btn>
-                        <ion-icon name="close-outline"></ion-icon>
-                    </button>
-
-                </div>
-
-                <ul class="navbar-list">
-
-                    <li>
-                        <a href="#home" class="navbar-link" data-nav-link>home</a>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
                     </li>
-
-                    <li>
-                        <a href="#" class="navbar-link" data-nav-link>about us</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
                     </li>
-
-                    <li>
-                        <a href="#destination" class="navbar-link" data-nav-link>Stays</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stays">Stays</a>
                     </li>
-
-                    <!-- <li>
-                      <a href="#package" class="navbar-link" data-nav-link></a>
-                    </li> -->
-
-
-                    <li>
-                        <a href="#contact" class="navbar-link" data-nav-link>contact us</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact Us</a>
                     </li>
-
                 </ul>
 
-            </nav>
-
-<!--            <button class="btn btn-primary" onclick="logout()">Log Out</button>-->
-            <a style="color: white" class="nav-link me-3" href="#" id="profileBtn" onclick="toggleSidebar()"><i class="fa-solid fa-user-circle"></i> Profile</a>
-
-        </div>
-    </div>
-<div>
-    <!-- Sidebar (Profile) -->
-    <div id="profileSidebar" class="sidebar">
-        <span class="close-btn" onclick="toggleSidebar()">×</span>
-        <div class="profile-header">
-                <img id="modalProfilePicture" src="assets/images/default-profile.jpeg"
-                     alt="Profile Picture" class="profile-img">
-                <p id="modalUserName">User Name</p>
-                <p id="modalUserEmail">User Email</p>
-<!--                <p id="modalUserRole">User Role</p>-->
-        </div>
-
-        <div class="p-3">
-            <h5 class="mb-3">Bookings</h5>
-            <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
-                <table class="table table-bordered table-striped">
-                    <thead class="table-light">
-                    <tr>
-                        <th>roomID</th>
-                        <th>checkInDate</th>
-                        <th>checkOutDate</th>
-                    </tr>
-                    </thead>
-                    <tbody id="bookingTableBody">
-                    </tbody>
-                </table>
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-primary me-2" id="logoutBtn" onclick="logout()">Log In</button>
+                    <a class="btn btn-link text-decoration-none" href="#" id="profileBtn" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-user-circle me-1"></i> Profile
+                    </a>
+                </div>
             </div>
-            <a style="border: solid 2px black; color: black;" onclick="logout();"
-               class="btn btn-outline-danger mt-3 w-100">
-                <i class="fas fa-sign-out-alt"></i> Logout
-            </a>
         </div>
-    </div>
-
-</div>
+    </nav>
 </header>
 
+<div class="container my-4">
+    <!-- Hero Section -->
+    <section class="hero-section mb-5" id="home">
+        <div class="container text-center">
+            <h2 class="display-4 fw-bold mb-4">Journey to explore Sri Lanka</h2>
+            <p class="lead mb-4">Discover the breathtaking beauty of Sri Lanka, where golden beaches, lush mountains, and rich heritage await. Whether you're seeking adventure, relaxation, or cultural experiences, your perfect getaway starts here.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary btn-lg">Learn more</button>
+                <button class="btn btn-outline-light btn-lg">Book now</button>
+            </div>
+        </div>
+    </section>
 
-<main>
-    <article>
+    <!-- Search Section -->
+    <section class="search-section mb-5">
+        <form class="tour-search-form row g-3">
+            <div class="col-md-3">
+                <label for="destination" class="form-label">Search Destination*</label>
+                <input type="text" class="form-control" id="destination" placeholder="Enter Destination" required>
+            </div>
+            <div class="col-md-2">
+                <label for="people" class="form-label">Room Type*</label>
+                <select class="form-select" id="people" required>
+                    <option value="single">Single</option>
+                    <option value="double" selected>Double</option>
+                    <option value="suite">Suite</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="checkin" class="form-label">Check-in Date*</label>
+                <input type="date" class="form-control" id="checkin" required>
+            </div>
+            <div class="col-md-2">
+                <label for="checkout" class="form-label">Check-out Date*</label>
+                <input type="date" class="form-control" id="checkout" required>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100" id="Search">Search now</button>
+            </div>
+        </form>
+    </section>
 
-        <!--
-          - #HERO
-        -->
+    <!-- Popular Destinations -->
+    <section class="section-container mb-5" id="destination1">
+        <div class="text-center mb-5">
+            <p class="text-muted mb-1">Uncover place</p>
+            <h2 class="fw-bold">Popular destination</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                "Explore breathtaking destinations that captivate travelers with their charm, history, and natural beauty. From serene tropical beaches to bustling cityscapes, these must-visit locations offer unforgettable experiences for every kind of traveler."
+            </p>
+        </div>
 
-        <section class="hero" id="home">
-            <div class="container">
-
-                <h2 class="h1 hero-title">Journey to explore Sri Lanka</h2>
-
-                <p class="hero-text">
-                    Discover the breathtaking beauty of Sri Lanka, where golden beaches, lush mountains, and rich
-                    heritage await. Whether you're seeking adventure, relaxation, or cultural experiences, your perfect
-                    getaway starts here
-                </p>
-
-                <div class="btn-group">
-                    <button class="btn btn-primary">Learn more</button>
-
-                    <button class="btn btn-secondary">Book now</button>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="destination-card card">
+                    <img src="./assets/images/colombo.jpeg" class="card-img-top" alt="Colombo">
+                    <div class="card-body">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5 class="card-title">
+                            <a href="#" onclick="setDestination('colombo')" class="text-decoration-none text-dark">Colombo</a>
+                        </h5>
+                        <p class="card-text">
+                            Colombo, the vibrant capital of Sri Lanka, is a dynamic blend of modern skyscrapers, colonial architecture, bustling markets, and scenic coastal views.
+                        </p>
+                    </div>
                 </div>
-
             </div>
-        </section>
 
-
-        <!--
-          - #TOUR SEARCH
-        -->
-
-        <section class="tour-search">
-            <div class="container">
-
-                <form action="" class="tour-search-form">
-
-                    <div class="input-wrapper">
-                        <label for="destination" class="input-label">Search Destination*</label>
-
-                        <input type="text" name="destination" id="destination" required placeholder="Enter Destination"
-                               class="input-field">
-                    </div>
-
-                    <div class="input-wrapper">
-                        <label for="people" class="input-label">Room Type*</label>
-                        <select name="people" id="people" required class="input-field">
-                            <option value="single">Single</option>
-                            <option value="double" selected>Double</option> <!-- Default value -->
-                            <option value="suite">Suite</option>
-                        </select>
-                    </div>
-
-                    <div class="input-wrapper">
-                        <label for="checkin" class="input-label">Check-in Date*</label>
-                        <input type="date" name="checkin" id="checkin" required class="input-field">
-                    </div>
-
-                    <div class="input-wrapper">
-                        <label for="checkout" class="input-label">Check-out Date*</label>
-                        <input type="date" name="checkout" id="checkout" required class="input-field">
-                    </div>
-                    <button type="submit" class="btn btn-secondary" id="Search">Search now</button>
-
-                </form>
-
-            </div>
-        </section>
-
-
-        <!--
-          - #POPULAR
-        -->
-
-        <section class="popular" id="destination1">
-            <div class="container">
-
-                <p class="section-subtitle">Uncover place</p>
-
-                <h2 class="h2 section-title">Popular destination</h2>
-
-                <p class="section-text">
-                    "Explore breathtaking destinations that captivate travelers with their charm, history, and natural
-                    beauty. From serene tropical beaches to bustling cityscapes, these must-visit locations offer
-                    unforgettable experiences for every kind of traveler." </p>
-
-                <ul class="popular-list">
-
-                    <li>
-                        <div class="popular-card">
-
-                            <figure class="card-img">
-                                <img src="./assets/images/colombo.jpeg" alt="San miguel, italy" loading="lazy">
-                            </figure>
-
-                            <div class="card-content">
-
-                                <div class="card-rating">
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                </div>
-
-
-                                <h3 class="h3 card-title">
-                                    <a href="#" onclick="setDestination('colombo')">Colombo</a>
-                                </h3>
-
-                                <p class="card-text">
-                                    Colombo, the vibrant capital of Sri Lanka, is a dynamic blend of modern skyscrapers,
-                                    colonial architecture, bustling markets, and scenic coastal views.
-                                </p>
-
-                            </div>
-
+            <div class="col-md-4">
+                <div class="destination-card card">
+                    <img src="./assets/images/Kandy.jpeg" class="card-img-top" alt="Kandy">
+                    <div class="card-body">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
                         </div>
-                    </li>
-
-                    <li>
-                        <div class="popular-card">
-
-                            <figure class="card-img">
-                                <img src="./assets/images/Kandy.jpeg" alt="Burj khalifa, dubai" loading="lazy">
-                            </figure>
-
-                            <div class="card-content">
-
-                                <div class="card-rating">
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                </div>
-
-                                <p class="card-subtitle">
-                                    <a href="#"></a>
-                                </p>
-
-                                <h3 class="h3 card-title">
-                                    <a href="#" onclick="setDestination('kandy')">Kandy</a>
-                                </h3>
-
-                                <p class="card-text">
-                                    Kandy, a cultural gem of Sri Lanka, is home to the sacred Temple of the Tooth and
-                                    surrounded by lush green hills, blending history and nature beautifully.
-                                </p>
-
-                            </div>
-
-                        </div>
-                    </li>
-
-                    <li>
-                        <div class="popular-card">
-
-                            <figure class="card-img">
-                                <img src="./assets/images/NuwaraEliya.jpeg" alt="Kyoto temple, japan" loading="lazy">
-                            </figure>
-
-                            <div class="card-content">
-
-                                <div class="card-rating">
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                    <ion-icon name="star"></ion-icon>
-                                </div>
-
-
-                                <h3 class="h3 card-title">
-                                    <a href="#" onclick="setDestination('NuwaraEliya')">NuwaraEliya</a>
-                                </h3>
-
-                                <p class="card-text">
-                                    Nuwara Eliya, known as 'Little England,' is a charming hill town in Sri Lanka,
-                                    famous for its cool climate, tea plantations, and stunning landscapes.
-                                </p>
-
-                            </div>
-
-                        </div>
-                    </li>
-
-                </ul>
-
-                <!--                <button class="btn btn-primary">More destintion</button>-->
-
-            </div>
-        </section>
-
-
-        <!--
-          - #PACKAGE
-        -->
-
-
-        <!--
-          - #GALLERY
-        -->
-
-        <section class="gallery" id="gallery">
-            <div class="container">
-
-                <p class="section-subtitle">Photo Gallery</p>
-
-                <h2 class="h2 section-title">Photo's From Travellers</h2>
-
-                <p class="section-text">
-                    Explore stunning snapshots from travelers across Sri Lanka, showcasing its breathtaking landscapes,
-                    rich heritage, and vibrant culture. From golden beaches to misty mountains, every photo captures the
-                    island’s unique charm.
-                </p>
-
-                <ul class="gallery-list">
-
-                    <li class="gallery-item">
-                        <figure class="gallery-image">
-                            <img src="./assets/images/travller.jpeg" alt="Gallery image">
-                        </figure>
-                    </li>
-
-                    <li class="gallery-item">
-                        <figure class="gallery-image">
-                            <img src="./assets/images/travller1.jpeg" alt="Gallery image">
-                        </figure>
-                    </li>
-
-                    <li class="gallery-item">
-                        <figure class="gallery-image">
-                            <img src="./assets/images/travller2.jpeg" alt="Gallery image">
-                        </figure>
-                    </li>
-
-                    <li class="gallery-item">
-                        <figure class="gallery-image">
-                            <img src="./assets/images/The Elephant Orphanage at Pinnawala, Sri Lanka.jpeg"
-                                 alt="Gallery image">
-                        </figure>
-                    </li>
-
-                    <li class="gallery-item">
-                        <figure class="gallery-image">
-                            <img src="./assets/images/travller4.jpeg" alt="Gallery image">
-                        </figure>
-                    </li>
-
-                </ul>
-
-            </div>
-        </section>
-
-
-        <!--
-          - #CTA
-        -->
-
-        <section class="cta" id="contact">
-            <div class="container">
-
-                <div class="cta-content">
-                    <p class="section-subtitle">Call To Action</p>
-
-                    <h2 class="h2 section-title">Ready For Unforgatable Travel. Remember Us!</h2>
-
-                    <p class="section-text">
-                        Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque
-                        laudantium. Sit ornare
-                        mollitia tenetur, aptent.
-                    </p>
+                        <h5 class="card-title">
+                            <a href="#" onclick="setDestination('kandy')" class="text-decoration-none text-dark">Kandy</a>
+                        </h5>
+                        <p class="card-text">
+                            Kandy, a cultural gem of Sri Lanka, is home to the sacred Temple of the Tooth and surrounded by lush green hills, blending history and nature beautifully.
+                        </p>
+                    </div>
                 </div>
-
-                <button class="btn btn-secondary">Contact Us !</button>
-
-            </div>
-        </section>
-
-    </article>
-</main>
-
-
-<!--
-  - #FOOTER
--->
-
-<footer class="footer">
-
-    <div class="footer-top">
-        <div class="container">
-
-            <div class="footer-brand">
-
-                <a href="#" class="logo">
-                    <img src="./assets/images/HotelLogo.png" alt="Tourly logo">
-                </a>
-
-                <p class="footer-text">
-                    Urna ratione ante harum provident, eleifend, vulputate molestiae proin fringilla, praesentium magna
-                    conubia
-                    at
-                    perferendis, pretium, aenean aut ultrices.
-                </p>
-
             </div>
 
-            <div class="footer-contact">
+            <div class="col-md-4">
+                <div class="destination-card card">
+                    <img src="./assets/images/NuwaraEliya.jpeg" class="card-img-top" alt="Nuwara Eliya">
+                    <div class="card-body">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5 class="card-title">
+                            <a href="#" onclick="setDestination('NuwaraEliya')" class="text-decoration-none text-dark">Nuwara Eliya</a>
+                        </h5>
+                        <p class="card-text">
+                            Nuwara Eliya, known as 'Little England,' is a charming hill town in Sri Lanka, famous for its cool climate, tea plantations, and stunning landscapes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <h4 class="contact-title">Contact Us</h4>
+    <!-- Gallery Section -->
+    <section class="section-container mb-5" id="gallery">
+        <div class="text-center mb-5">
+            <p class="text-muted mb-1">Photo Gallery</p>
+            <h2 class="fw-bold">Photo's From Travellers</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Explore stunning snapshots from travelers across Sri Lanka, showcasing its breathtaking landscapes, rich heritage, and vibrant culture. From golden beaches to misty mountains, every photo captures the island's unique charm.
+            </p>
+        </div>
 
-                <p class="contact-text">
-                    Feel free to contact and reach us !!
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="gallery-item">
+                    <img src="./assets/images/travller.jpeg" alt="Traveller" class="img-fluid rounded">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gallery-item">
+                    <img src="./assets/images/travller1.jpeg" alt="Traveller" class="img-fluid rounded">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gallery-item">
+                    <img src="./assets/images/travller2.jpeg" alt="Traveller" class="img-fluid rounded">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="gallery-item">
+                    <img src="./assets/images/The Elephant Orphanage at Pinnawala, Sri Lanka.jpeg" alt="Elephant Orphanage" class="img-fluid rounded">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="gallery-item">
+                    <img src="./assets/images/travller4.jpeg" alt="Traveller" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section mb-5">
+        <div class="container text-center">
+            <p class="text-info mb-1">Call To Action</p>
+            <h2 class="fw-bold mb-3">Ready For Unforgettable Travel. Remember Us!</h2>
+            <p class="mb-4 mx-auto" style="max-width: 600px;">
+                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium. Sit ornare mollitia tenetur, aptent.
+            </p>
+            <button class="btn btn-outline-light btn-lg">Contact Us !</button>
+        </div>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer class="mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h3 class="text-white mb-3">TravelElse</h3>
+                <p class="text-light">
+                    Urna ratione ante harum provident, eleifend, vulputate molestiae proin fringilla, praesentium magna conubia at perferendis, pretium, aenean aut ultrices.
                 </p>
+            </div>
 
-                <ul>
-
-                    <li class="contact-item">
-                        <ion-icon name="call-outline"></ion-icon>
-
-                        <a href="tel:+01123456790" class="contact-link">+01 (123) 4567 90</a>
+            <div class="col-lg-4 mb-4">
+                <h4 class="text-white mb-3">Contact Us</h4>
+                <p class="text-light">Feel free to contact and reach us !!</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-phone me-2 text-light"></i>
+                        <a href="tel:+01123456790" class="text-light text-decoration-none">+01 (123) 4567 90</a>
                     </li>
-
-                    <li class="contact-item">
-                        <ion-icon name="mail-outline"></ion-icon>
-
-                        <a href="mailto:info.tourly.com" class="contact-link">SmartHotelBooking@gmail.com</a>
+                    <li class="mb-2">
+                        <i class="fas fa-envelope me-2 text-light"></i>
+                        <a href="mailto:info.tourly.com" class="text-light text-decoration-none">TravelElse@gmail.com</a>
                     </li>
-
-                    <li class="contact-item">
-                        <ion-icon name="location-outline"></ion-icon>
-
-                        <address>Sri Lanka</address>
+                    <li>
+                        <i class="fas fa-map-marker-alt me-2 text-light"></i>
+                        <span class="text-light">Sri Lanka</span>
                     </li>
-
                 </ul>
-
             </div>
 
-            <div class="footer-form">
-
-                <p class="formm-text">
+            <div class="col-lg-4 mb-4">
+                <h4 class="text-white mb-3">Newsletter</h4>
+                <p class="text-light">
                     Subscribe our newsletter for more update & news !!
                 </p>
-
-                <form action="" class="form-wrapper">
-                    <input type="email" name="email" class="input-field" placeholder="Enter Your Email" required>
-
-                    <button type="submit" class="btn btn-secondary">Subscribe</button>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter Your Email" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
                 </form>
-
             </div>
+        </div>
 
+        <hr class="my-4 bg-light">
+
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-light mb-0">&copy; 2025 <a href="#" class="text-light text-decoration-none">TravelElse Booking</a>. All rights reserved</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">Term & Condition</a></li>
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+                </ul>
+            </div>
         </div>
     </div>
-
-    <div class="footer-bottom">
-        <div class="container">
-
-            <p class="copyright">
-                &copy; 2025 <a href="">Smart Hotel Booking</a>. All rights reserved
-            </p>
-
-            <ul class="footer-bottom-list">
-
-                <li>
-                    <a href="#" class="footer-bottom-link">Privacy Policy</a>
-                </li>
-
-                <li>
-                    <a href="#" class="footer-bottom-link">Term & Condition</a>
-                </li>
-
-                <li>
-                    <a href="#" class="footer-bottom-link">FAQ</a>
-                </li>
-
-            </ul>
-
-        </div>
-    </div>
-
 </footer>
 
+<!-- Sidebar -->
+<div id="profileSidebar" class="sidebar">
+    <span class="close-btn" onclick="toggleSidebar()">×</span>
+    <div class="profile-header">
+        <img id="modalProfilePicture" src="assets/images/default-profile.jpeg" alt="Profile Picture" class="profile-img">
+        <h5 id="modalUserName" class="mt-2 mb-0">User Name</h5>
+        <p id="modalUserEmail" class="mb-0">User Email</p>
+    </div>
 
-<a href="#top" class="go-top" data-go-top>
-    <ion-icon name="chevron-up-outline"></ion-icon>
+    <div class="p-3">
+        <h5 class="mb-3">Bookings</h5>
+        <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+            <table class="table table-bordered booking-table">
+                <thead class="table-light">
+                <tr>
+                    <th>Room ID</th>
+                    <th>Check-in Date</th>
+                    <th>Check-out Date</th>
+                </tr>
+                </thead>
+                <tbody id="bookingTableBody">
+                </tbody>
+            </table>
+        </div>
+        <button onclick="logout();" class="btn btn-outline-danger mt-3 w-100">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+</div>
+
+<!-- Back to top button -->
+<a href="#top" class="go-top">
+    <i class="fas fa-chevron-up"></i>
 </a>
 
-
-<!--
-  - custom js link
--->
-<script src="js/CustomerDashboard.js"></script>
-
-<!--
-  - ionicon link
--->
+<!-- Bootstrap & jQuery JS -->
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+<!-- Your existing JavaScript code -->
 <script>
     $(document).ready(function () {
         let token = localStorage.getItem("jwtToken");
@@ -683,10 +561,15 @@
         console.log("Email:", email);
         console.log("Token:", token);
 
+        const logoutBtn = document.getElementById("logoutBtn");
+        const profileBtn = document.getElementById("profileBtn");
+
         if (!token || !email) {
-            alert("You are not logged in!");
-            window.location.href = "login.html";
-            return;
+            if (profileBtn) profileBtn.style.display = "none";
+            if (logoutBtn) logoutBtn.style.display = "inline-block";
+        } else {
+            if (profileBtn) profileBtn.style.display = "inline-block";
+            if (logoutBtn) logoutBtn.style.display = "none";
         }
 
         const imageUrl = "assets/images/";
@@ -719,34 +602,32 @@
                 }
 
                 $.ajax({
-                    url: "http://localhost:8080/api/v1/booking/getAll", // Update this URL if needed
+                    url: "http://localhost:8080/api/v1/booking/getAll",
                     method: "GET",
                     headers: {
                         "Authorization": "Bearer " + token
                     },
                     success: function (response) {
-
                         const bookings = response.data || [];
-
-                        const userBookings = bookings.filter(booking => booking.userId === userId);                        console.log("userbookings:", userBookings);
+                        const userBookings = bookings.filter(booking => booking.userId === userId);
+                        console.log("userbookings:", userBookings);
 
                         if (userBookings.length === 0) {
-                            $("#bookingTableBody").html("<tr><td colspan='5'>No bookings found.</td></tr>");
+                            $("#bookingTableBody").html("<tr><td colspan='3'>No bookings found.</td></tr>");
                             return;
                         }
 
-                        // Populate booking table
                         let tableBody = $("#bookingTableBody");
                         tableBody.empty();
 
                         userBookings.forEach(booking => {
                             let row = `
-                <tr>
-                    <td>${booking.roomId}</td>
-                    <td>${booking.checkInDate}</td>
-                    <td>${booking.checkOutDate}</td>
-                </tr>
-            `;
+                                    <tr>
+                                        <td>${booking.roomId}</td>
+                                        <td>${booking.checkInDate}</td>
+                                        <td>${booking.checkOutDate}</td>
+                                    </tr>
+                                `;
                             tableBody.append(row);
                         });
                     },
@@ -758,7 +639,6 @@
             },
             error: function (err) {
                 console.error("Failed to fetch user data:", err);
-                alert("Error fetching user data.");
             }
         });
 
@@ -810,7 +690,6 @@
     function logout() {
         localStorage.removeItem("jwtToken");
         localStorage.removeItem("email");
-        alert("Logged out successfully");
         window.location.href = "login.html";
     }
 
@@ -820,11 +699,6 @@
         if (sidebar) {
             sidebar.classList.toggle("active");
             console.log("Sidebar state:", sidebar.classList.contains("active") ? "Visible" : "Hidden");
-            if (sidebar.classList.contains("active")) {
-                sidebar.style.right = "0"; // Show sidebar
-            } else {
-                sidebar.style.right = "-250px"; // Hide sidebar
-            }
         } else {
             console.error("Sidebar element not found!");
         }
@@ -843,8 +717,6 @@
             sidebar.classList.remove("active");
         }
     });
-
 </script>
 </body>
-
 </html>

@@ -1,6 +1,7 @@
 package org.example.smarthotelbookingwebsite.controller;
 
 import jakarta.validation.Valid;
+
 import org.example.smarthotelbookingwebsite.dto.BookingDTO;
 import org.example.smarthotelbookingwebsite.dto.ResponseDTO;
 import org.example.smarthotelbookingwebsite.service.BookingService;

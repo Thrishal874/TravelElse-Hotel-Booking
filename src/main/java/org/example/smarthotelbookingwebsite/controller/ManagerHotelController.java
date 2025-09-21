@@ -1,5 +1,6 @@
 package org.example.smarthotelbookingwebsite.controller;
 
+
 import org.example.smarthotelbookingwebsite.dto.ResponseDTO;
 import org.example.smarthotelbookingwebsite.entity.Hotel;
 import org.example.smarthotelbookingwebsite.service.HotelService;

@@ -9,13 +9,569 @@
     <!-- ======= Styles ====== -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="./css/AdminRoom.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        .fa-power-off{
-            font-size: 22px;
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .Container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =============== Navigation ================ */
+        .navigation {
+            position: fixed;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .navigation ul {
+            padding-left: 0;
+            margin-top: 20px;
+        }
+
+        .navigation li {
+            list-style: none;
+            margin-bottom: 5px;
+            width: 100%;
+        }
+
+        .navigation li a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #fff;
+            padding: 15px 25px;
+            transition: all 0.3s ease;
             position: relative;
-            bottom: 6px;
+        }
+
+        .navigation li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .navigation li a.active {
+            background: var(--secondary);
+        }
+
+        .navigation .icon {
+            margin-right: 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+        }
+
+        .navigation .title {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .navigation li:first-child {
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .navigation li:first-child a {
+            padding: 0;
+            display: block;
+            text-align: center;
+        }
+
+        .navigation li:first-child a:hover {
+            background: transparent;
+        }
+
+        .fa-power-off {
+            font-size: 22px;
+        }
+
+        /* ========================= Main ==================== */
+        .main {
+            position: relative;
+            min-height: 100vh;
+            width: calc(100% - var(--sidebar-width));
+            left: var(--sidebar-width);
+            transition: all 0.3s ease;
+            padding-bottom: 40px;
+        }
+
+        .topbar {
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            background: #fff;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .toggle {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+        }
+
+        .user img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+
+        /* =============== Content ================ */
+        .content {
+            padding: 30px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .search-add-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 2px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .search-box ion-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #777;
+        }
+
+        .add-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .add-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-card-title {
+            font-size: 16px;
+            color: #777;
+            font-weight: 500;
+        }
+
+        .stat-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .stat-card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stat-card-footer {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            border: none;
+        }
+
+        .card-header {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 20px;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        thead th {
+            background-color: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid #eee;
+        }
+
+        tbody td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-available {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+        }
+
+        .badge-not-available {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .room-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .room-image:hover {
+            transform: scale(1.8);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            position: relative;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit {
+            background-color: #f39c12;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: var(--border-radius);
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            padding: 20px;
+        }
+
+        .modal-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #eee;
+            padding: 15px 20px;
+        }
+
+        .form-control, .form-select {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+        }
+
+        .file-upload {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-label:hover {
+            background-color: #e9ecef;
+            border-color: var(--secondary);
+        }
+
+        .file-upload-label i {
+            margin-right: 8px;
+            color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navigation {
+                width: 70px;
+            }
+
+            .navigation .title {
+                display: none;
+            }
+
+            .navigation li a {
+                justify-content: center;
+                padding: 15px;
+            }
+
+            .navigation .icon {
+                margin-right: 0;
+            }
+
+            .navigation li:first-child {
+                padding: 0 10px;
+            }
+
+            .navigation li:first-child img {
+                width: 50px;
+                height: auto;
+            }
+
+            .main {
+                width: calc(100% - 70px);
+                left: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .search-add-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c5c5c5;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a5a5a5;
         }
     </style>
 </head>
@@ -24,66 +580,67 @@
 <!-- =============== Navigation ================ -->
 <div class="Container">
     <div class="navigation">
-        <ul style="padding-left: 0">
+        <ul>
             <li>
                 <a href="#">
-                        <span class="icon">
-                            <img style="width: 262px;height: 66px" src="assets/images/HotelLogo.png">
-                        </span>
+                    <span class="icon">
+                        <h1>TravelElse</h1>
+                    </span>
                 </a>
             </li>
 
             <li>
                 <a href="ManagerDashBoard.html">
-                        <span class="icon">
-                            <ion-icon name="home-outline"></ion-icon>
-                        </span>
+                    <span class="icon">
+                        <ion-icon name="home-outline"></ion-icon>
+                    </span>
                     <span class="title">Dashboard</span>
                 </a>
             </li>
             <li>
                 <a href="ManagerHotel.html">
                     <span class="icon">
-                        <ion-icon name="business-outline"></ion-icon> <!-- Best for hotels -->
+                        <ion-icon name="business-outline"></ion-icon>
                     </span>
                     <span class="title">Hotels</span>
                 </a>
             </li>
 
             <li>
-                <a href="ManagerRoom.html">
-                        <span class="icon">
-                            <ion-icon name="bed-outline"></ion-icon>
-                        </span>
+                <a href="ManagerRoom.html" class="active">
+                    <span class="icon">
+                        <ion-icon name="bed-outline"></ion-icon>
+                    </span>
                     <span class="title">Rooms</span>
                 </a>
             </li>
             <li>
                 <a href="ManagerBooking.html">
-            <span class="icon">
-                     <ion-icon name="calendar-outline"></ion-icon>
-             </span>
+                    <span class="icon">
+                        <ion-icon name="calendar-outline"></ion-icon>
+                    </span>
                     <span class="title">Bookings</span>
                 </a>
             </li>
             <li>
-                <a href="">
-                        <span class="icon">
-                            <ion-icon name="card-outline"></ion-icon>
-                        </span>
+                <a href="ManagerPayment.html">
+                    <span class="icon">
+                        <ion-icon name="card-outline"></ion-icon>
+                    </span>
                     <span class="title">Payment</span>
                 </a>
             </li>
             <li>
                 <a href="#" onclick="logout()">
-                        <span class="icon">
-                            <i class="fas fa-power-off"></i> <!-- Logout icon -->
-                        </span>
+                    <span class="icon">
+                        <i class="fas fa-power-off"></i>
+                    </span>
                     <span class="title">Sign Out</span>
                 </a>
             </li>
         </ul>
     </div>
+
     <!-- ========================= Main ==================== -->
     <div class="main">
         <div class="topbar">
@@ -92,167 +649,282 @@
             </div>
 
             <div class="user">
-<!--                <img src="assets/imgs/customer01.jpg" alt="">-->
+                <span>Welcome, Manager</span>
             </div>
         </div>
-        <div class="Container">
-            <h1 style="padding-top: 40px">Room Management</h1>
-            <button type="button" class="add-btn" style="margin-top: 38px;margin-right: 10px;border-radius: 5px"
-                    data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo"
-            >Add Room
-            </button>
-            <label>
-                <input type="text" style="height: 40px ;border-radius: 10px" placeholder="  Search Rooms Number..."
-                       onkeyup="searchRoom()" id="search">
-                <ion-icon name="search-outline"></ion-icon>
-            </label>
-            <div class="">
-                <div class="container">
-                    <table class="table table-hover">
-                        <thead>
-                        <tr style="padding-bottom: 10px;border: 2px solid black ">
-                            <th>ID</th>
-                            <th>Number</th>
-                            <th>Type</th>
-                            <th>Price</th>
-                            <th>Available</th>
-                            <th>HotelName</th>
-                            <th>Image1</th>
-                            <th>Image2</th>
-                            <th>Image3</th>
-                            <th>Actions</th>
-                        </tr>
-                        </thead>
 
-                        <tbody id="RoomTable">
+        <div class="content">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Room Management</h1>
+            </div>
 
-                        </tbody>
-                    </table>
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Total Rooms</div>
+                        <div class="stat-card-icon" style="background-color: #3498db;">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="total-rooms">0</div>
+                    <div class="stat-card-footer">All rooms in hotel</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Available Rooms</div>
+                        <div class="stat-card-icon" style="background-color: #2ecc71;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="available-rooms">0</div>
+                    <div class="stat-card-footer">Ready for booking</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Occupied Rooms</div>
+                        <div class="stat-card-icon" style="background-color: #e74c3c;">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="occupied-rooms">0</div>
+                    <div class="stat-card-footer">Currently occupied</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Room Types</div>
+                        <div class="stat-card-icon" style="background-color: #9b59b6;">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="room-types">3</div>
+                    <div class="stat-card-footer">Single, Double, Suite</div>
                 </div>
             </div>
-        </div>
-        <!--        Add New Room-->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Room</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form id="hotelForm">
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="RoomNumber" placeholder="Enter RoomNumber"
-                                       required>
-                            </div>
-                            <div class="mb-3">
-                                <select class="form-select" id="roomType">
-                                    <option selected disabled>Select Room Type</option>
-                                    <option value="single">Single</option>
-                                    <option value="double">Double</option>
-                                    <option value="suite">Suite</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="Price" placeholder="Enter Price" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="Availability" class="form-label">Availability</label>
-                                <select class="form-select" id="Availability" required>
-                                    <option selected disabled>Choose Availability</option>
-                                    <option value="Available">Available</option>
-                                    <option value="Not Available">Not Available</option>
-                                </select>
-                            </div>
-<!--                            <div class="mb-3">-->
-<!--                                <label for="HotelID" class="form-label">Select Hotel</label>-->
-<!--                                <select class="form-select" id="HotelID" required>-->
-<!--                                    <option selected disabled>Choose a Hotel</option>-->
-<!--                                </select>-->
-<!--                            </div>-->
-                            <div>
-                                <input type="file" id="imageUpload1" name="imageUpload1" required/>
-                            </div>
-                            <div>
-                                <input type="file" id="imageUpload2" name="imageUpload2" required/>
-                            </div>
-                            <div>
-                                <input type="file" id="imageUpload3" name="imageUpload3" required/>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" id="btnSave">Save Room</button>
+
+            <div class="search-add-container">
+                <div class="search-box">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search Rooms Number..." onkeyup="searchRoom()" id="search">
+                </div>
+                <button type="button" class="add-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">
+                    <i class="fas fa-plus"></i> Add Room
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span>Room List</span>
+                    <div class="d-flex">
+                        <button class="btn btn-sm btn-outline-secondary me-2">
+                            <i class="fas fa-download me-1"></i> Export
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-filter me-1"></i> Filter
+                        </button>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="exampleModalLabel">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4>Update Room</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Number</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th>Available</th>
+                                <th>Hotel</th>
+                                <th>Images</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="RoomTable">
+                            <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="modal-body">
-                        <form>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="UpdateRoomNumber"
-                                       placeholder="Enter RoomNumber" required>
-                            </div>
-                            <div class="mb-3">
-                                <select class="form-select" id="UpdateRoomType">
-                                    <option selected disabled>Select Room Type</option>
-                                    <option value="single">Single</option>
-                                    <option value="double">Double</option>
-                                    <option value="suite">Suite</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="UpdatePrice" placeholder="Enter Price"
-                                       required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="Availability" class="form-label">Availability</label>
-                                <select class="form-select" id="UpdateAvailability" required>
-                                    <option selected disabled>Choose Availability</option>
-                                    <option value="Available">Available</option>
-                                    <option value="Not Available">Not Available</option>
-                                </select>
-                            </div>
-
-<!--                            <div class="mb-3">-->
-<!--                                <label for="HotelID" class="form-label">Select Hotel</label>-->
-<!--                                <select class="form-select" id="UpdateHotelID" required>-->
-<!--                                    <option selected disabled>Choose a Hotel</option>-->
-<!--                                </select>-->
-<!--                            </div>-->
-                            <div>
-                                <input type="file" id="UpdateImageUpload1" accept="image/*">
-                            </div>
-                            <div>
-                                <input type="file" id="UpdateImageUpload2" accept="image/*">
-                            </div>
-                            <div>
-                                <input type="file" id="UpdateImageUpload3" accept="image/*">
-                            </div>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" id="btnUpdate">Update Room</button>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>Showing <span id="items-count">0</span> rooms</div>
+                        <nav>
+                            <ul class="pagination mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">Previous</a>
+                                </li>
+                                <li class="page-item active">
+                                    <a class="page-link" href="#">1</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">2</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">3</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-</div>
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<!-- =========== Scripts =========  -->
-<script src="./js/AdminDashboard.js"></script>
 
+<!-- Add New Room Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Room</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="hotelForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="RoomNumber" class="form-label">Room Number</label>
+                            <input type="text" class="form-control" id="RoomNumber" placeholder="Enter Room Number" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="roomType" class="form-label">Room Type</label>
+                            <select class="form-select" id="roomType" required>
+                                <option selected disabled>Select Room Type</option>
+                                <option value="single">Single</option>
+                                <option value="double">Double</option>
+                                <option value="suite">Suite</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="Price" class="form-label">Price ($)</label>
+                            <input type="number" class="form-control" id="Price" placeholder="Enter Price" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Availability" class="form-label">Availability</label>
+                            <select class="form-select" id="Availability" required>
+                                <option selected disabled>Choose Availability</option>
+                                <option value="Available">Available</option>
+                                <option value="Not Available">Not Available</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="file-upload">
+                                <label class="file-upload-label" for="imageUpload1">
+                                    <i class="fas fa-upload"></i> Upload Image 1
+                                </label>
+                                <input type="file" id="imageUpload1" name="imageUpload1" required accept="image/*">
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="file-upload">
+                                <label class="file-upload-label" for="imageUpload2">
+                                    <i class="fas fa-upload"></i> Upload Image 2
+                                </label>
+                                <input type="file" id="imageUpload2" name="imageUpload2" required accept="image/*">
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="file-upload">
+                                <label class="file-upload-label" for="imageUpload3">
+                                    <i class="fas fa-upload"></i> Upload Image 3
+                                </label>
+                                <input type="file" id="imageUpload3" name="imageUpload3" required accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="btnSave">Save Room</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Room Modal -->
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Update Room</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="UpdateRoomNumber" class="form-label">Room Number</label>
+                            <input type="text" class="form-control" id="UpdateRoomNumber" placeholder="Enter Room Number" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="UpdateRoomType" class="form-label">Room Type</label>
+                            <select class="form-select" id="UpdateRoomType" required>
+                                <option selected disabled>Select Room Type</option>
+                                <option value="single">Single</option>
+                                <option value="double">Double</option>
+                                <option value="suite">Suite</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="UpdatePrice" class="form-label">Price ($)</label>
+                            <input type="number" class="form-control" id="UpdatePrice" placeholder="Enter Price" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="UpdateAvailability" class="form-label">Availability</label>
+                            <select class="form-select" id="UpdateAvailability" required>
+                                <option selected disabled>Choose Availability</option>
+                                <option value="Available">Available</option>
+                                <option value="Not Available">Not Available</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="file-upload">
+                                <label class="file-upload-label" for="UpdateImageUpload1">
+                                    <i class="fas fa-upload"></i> Update Image 1
+                                </label>
+                                <input type="file" id="UpdateImageUpload1" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="file-upload">
+                                <label class="file-upload-label" for="UpdateImageUpload2">
+                                    <i class="fas fa-upload"></i> Update Image 2
+                                </label>
+                                <input type="file" id="UpdateImageUpload2" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="file-upload">
+                                <label class="file-upload-label" for="UpdateImageUpload3">
+                                    <i class="fas fa-upload"></i> Update Image 3
+                                </label>
+                                <input type="file" id="UpdateImageUpload3" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="btnUpdate">Update Room</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 <!-- ====== ionicons ======= -->
 <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
@@ -287,6 +959,7 @@
                 alert("Failed to load hotels.");
             }
         });
+
         $.ajax({
             url: "http://localhost:8080/api/v1/hotel/getAll",
             method: "GET",
@@ -300,8 +973,10 @@
                 res.data.forEach((hotel) => {
                     hotelArray.push({id: hotel.id, name: hotel.name});
                 });
+
                 console.log(hotelArray);
                 console.log(localStorage.getItem("hotelId"));
+
                 $.ajax({
                     url: "http://localhost:8080/api/v1/ManagerRoom/getAllRoomByHotelID",
                     headers: {
@@ -314,6 +989,10 @@
                         let table = $('#RoomTable');
                         table.empty();
 
+                        let totalRooms = res.data.length;
+                        let availableRooms = 0;
+                        let occupiedRooms = 0;
+
                         res.data.forEach((room) => {
                             let image1 = imageUrl + room.image1;
                             let image2 = imageUrl + room.image2;
@@ -321,31 +1000,52 @@
                             let hoteID = Number(localStorage.getItem("hotelId")); // Convert to number
                             let hotelName = hotelArray.find(hotel => hotel.id === hoteID)?.name || "Unknown Hotel";
 
+                            // Count available/occupied rooms
+                            if (room.available === "Available") {
+                                availableRooms++;
+                            } else {
+                                occupiedRooms++;
+                            }
+
                             table.append(`
-                        <tr>
-                            <td>${room.id}</td>
-                            <td>${room.roomNumber}</td>
-                            <td>${room.roomType}</td>
-                            <td>${room.price}</td>
-                            <td>${room.available}</td>
-                            <td>${hotelName}</td>
-                            <td><img src="${image1}" width="100" height="100" alt="Room Image"
-                            onerror="this.onerror=null; this.src='assets/images/default.jpg';"></td>
-                            <td><img src="${image2}" width="100" height="100" alt="Room Image"
-                            onerror="this.onerror=null; this.src='assets/images/default.jpg';"></td>
-                            <td><img src="${image3}" width="100" height="100" alt="Room Image"
-                            onerror="this.onerror=null; this.src='assets/images/default.jpg';"></td>
-                            <td class="text-center">
-                            <button type="button" class="btn btn-danger"
-                            data-bs-toggle="modal" data-bs-target="#updateModal"
-                            onclick="editRoom('${room.id}', '${room.roomNumber}', '${room.roomType}', '${room.price}', '${room.available}', '${room.hotelID}', '${room.image1}', '${room.image2}', '${room.image3}')">
-                            Edit
-                            </button>
-                            <button type="button" class="btn btn-warning" onclick="deleteRoom('${room.id}')">Delete</button>
-                            </td>
-                            </tr>
+                                <tr>
+                                    <td>${room.id}</td>
+                                    <td>${room.roomNumber}</td>
+                                    <td>${room.roomType}</td>
+                                    <td>$${room.price}</td>
+                                    <td>
+                                        <span class="status-badge ${room.available === 'Available' ? 'badge-available' : 'badge-not-available'}">
+                                            ${room.available}
+                                        </span>
+                                    </td>
+                                    <td>${hotelName}</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0OFRVCrA6LHwb96ooXOx2NqGywv56RV_bZw&s" class="room-image" alt="Room Image 1" onerror="this.onerror=null; this.src='assets/images/default.jpg';">
+                                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSktMj0xNp7E_lBhe4X2mkQw7--L1PoteJ10w&s" class="room-image" alt="Room Image 2" onerror="this.onerror=null; this.src='assets/images/default.jpg';">
+                                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTor8IEU-MvtiTj8wRqJ5m_azJ5kB5amF-iFQ&s" class="room-image" alt="Room Image 3" onerror="this.onerror=null; this.src='assets/images/default.jpg';">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button type="button" class="btn-edit" data-bs-toggle="modal" data-bs-target="#updateModal"
+                                                onclick="editRoom('${room.id}', '${room.roomNumber}', '${room.roomType}', '${room.price}', '${room.available}', '${room.hotelID}', '${room.image1}', '${room.image2}', '${room.image3}')">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </button>
+                                            <button type="button" class="btn-delete" onclick="deleteRoom('${room.id}')">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
                             `);
                         });
+
+                        // Update statistics
+                        $('#total-rooms').text(totalRooms);
+                        $('#available-rooms').text(availableRooms);
+                        $('#occupied-rooms').text(occupiedRooms);
+                        $('#items-count').text(totalRooms);
                     },
                     error: (error) => {
                         console.error("Error fetching rooms:", error);
@@ -415,6 +1115,12 @@
                     alert("Failed to save room.");
                 }
             });
+        });
+
+        // Toggle sidebar on small screens
+        $('.toggle').click(function() {
+            $('.navigation').toggleClass('active');
+            $('.main').toggleClass('active');
         });
     });
 
@@ -505,6 +1211,7 @@
             });
         }
     };
+
     function logout() {
         localStorage.removeItem("jwtToken");
         alert("Logged out successfully");

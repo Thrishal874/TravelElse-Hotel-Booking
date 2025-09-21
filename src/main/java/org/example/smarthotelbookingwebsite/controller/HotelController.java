@@ -1,33 +1,18 @@
 package org.example.smarthotelbookingwebsite.controller;
 
-import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.http.Part;
 import jakarta.validation.Valid;
+
 import org.example.smarthotelbookingwebsite.dto.HotelDto;
 import org.example.smarthotelbookingwebsite.dto.ResponseDTO;
-import org.example.smarthotelbookingwebsite.entity.Hotel;
 import org.example.smarthotelbookingwebsite.service.HotelService;
 import org.example.smarthotelbookingwebsite.service.impl.HotelServiceImpl;
 import org.example.smarthotelbookingwebsite.util.JwtUtil;
 import org.example.smarthotelbookingwebsite.util.VarList;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.sql.Blob;
-import java.sql.SQLException;
-import java.util.List;
 
 
 @CrossOrigin(origins = "http://localhost:63342")
@@ -45,7 +30,7 @@ public class HotelController {
     }
     @PostMapping(value = "/save")
     @PreAuthorize("hasAnyAuthority('ADMIN','Manager')")
-    public ResponseEntity<ResponseDTO> saveHotel(@RequestBody @Valid HotelDto hotelDto,@RequestHeader("Authorization") String token){
+    public ResponseEntity<ResponseDTO> saveHotel(@RequestBody @Valid HotelDto hotelDto, @RequestHeader("Authorization") String token){
 
         System.out.println(hotelDto.getUserId());
         jwtUtil.getUserRoleCodeFromToken(token.substring(7));

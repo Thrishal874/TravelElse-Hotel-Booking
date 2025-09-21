@@ -2,24 +2,16 @@ package org.example.smarthotelbookingwebsite.service.impl;
 
 import org.example.smarthotelbookingwebsite.dto.HotelDto;
 import org.example.smarthotelbookingwebsite.entity.Hotel;
-import org.example.smarthotelbookingwebsite.entity.User;
 import org.example.smarthotelbookingwebsite.repo.HotelRepository;
 import org.example.smarthotelbookingwebsite.repo.UserRepository;
 import org.example.smarthotelbookingwebsite.service.HotelService;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.lang.reflect.Type;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -36,7 +28,7 @@ public class HotelServiceImpl implements HotelService {
     @Override
 
     public void saveHotel(HotelDto hotel) {
-        hotelRepository.save(modelMapper.map(hotel,Hotel.class));
+        hotelRepository.save(modelMapper.map(hotel, Hotel.class));
     }
 
     @Override

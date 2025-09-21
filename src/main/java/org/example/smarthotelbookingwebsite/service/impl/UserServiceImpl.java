@@ -1,7 +1,7 @@
 package org.example.smarthotelbookingwebsite.service.impl;
 
-import org.example.smarthotelbookingwebsite.entity.User;
 import org.example.smarthotelbookingwebsite.dto.UserDTO;
+import org.example.smarthotelbookingwebsite.entity.User;
 import org.example.smarthotelbookingwebsite.repo.UserRepository;
 import org.example.smarthotelbookingwebsite.service.UserService;
 import org.example.smarthotelbookingwebsite.util.VarList;
@@ -16,7 +16,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -78,7 +77,9 @@ public class UserServiceImpl implements UserDetailsService, UserService {
             System.out.println("Created");
             BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
             userDTO.setPassword(passwordEncoder.encode(userDTO.getPassword()));
-            userDTO.setRole("USER");
+            if (userDTO.getRole() == null || userDTO.getRole().isEmpty()) {
+                userDTO.setRole("USER");
+            }
             userRepository.save(modelMapper.map(userDTO, User.class));
             return VarList.Created;
         }
@@ -93,7 +94,7 @@ public class UserServiceImpl implements UserDetailsService, UserService {
 
     @Override
     public List<UserDTO> getAll() {
-       return modelMapper.map(userRepository.findAll(),new TypeToken<List<UserDTO>>() {}.getType());
+        return modelMapper.map(userRepository.findAll(),new TypeToken<List<UserDTO>>() {}.getType());
     }
 
     @Override

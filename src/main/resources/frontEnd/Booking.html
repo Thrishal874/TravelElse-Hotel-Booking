@@ -5,408 +5,301 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Hotel </title>
+    <title>Complete Your Booking</title>
 
-    <!--
-      - favicon
-    -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
 
-    <!--
-      - custom css link
-    -->
-    <link rel="stylesheet" href="css/booking.css">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-    <!--
-      - google font link
-    -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
-            rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        .logo-hotel {
-            width: 300px;
-            height: 53px;
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --info: #0dcaf0;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
         }
 
-        ol, ul {
-            padding-left: 0rem;
-        }
-
-        .booking {
-            margin-top: 100px;
-        }
-
-        .booking {
-            /*background: url('assets/banner.jpg') center/cover no-repeat;*/
-            padding: 60px 0;
-            text-align: center;
-            color: #0a0d14;
-        }
-
-        .booking__container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: #FFFFFF;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        .booking h2 {
-            font-size: 30px;
-            margin-bottom: 10px;
-            color: #0a0d14;
-        }
-
-        .booking p {
-            font-size: 16px;
-            margin-bottom: 20px;
-        }
-
-        .booking__form-container {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 20px;
-            border-radius: 10px;
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
             color: #333;
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            position: relative;
         }
 
-        .form__row {
-            display: flex;
-            gap: 50px;
-            flex-wrap: wrap;
-        }
-
-        .form__group {
-            flex: 1;
-            text-align: left;
-        }
-
-        .form__group label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .form__group input,
-        .form__group select,
-        .form__group textarea {
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.97));
+            z-index: -1;
         }
 
-        .booking__form input:focus, .booking-form textarea:focus {
-            border-color: #f49e09;
-            outline: none;
+        .navbar-brand h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
         }
 
-        .form__group textarea {
-            resize: none;
+        .booking-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 50px;
+            border-radius: 15px;
         }
 
-        .form-footer {
-            text-align: center;
-            margin-top: 20px;
+        .booking-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            margin-top: -50px;
+            position: relative;
         }
 
-        .price-info {
-            font-size: 18px;
-            font-weight: bold;
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
         }
 
         .price-highlight {
-            color: #ffcc00;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
         }
 
-        .booking__info {
-            margin-top: 20px;
-            text-align: center;
-            font-size: 16px;
+        .booking-info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
         }
 
-        .booking__info h3 {
-            color: #ffcc00;
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 80px 0;
+            border-radius: 15px;
         }
 
-        .booking__info p {
-            margin: 5px 0;
+        footer {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            color: white;
+            padding: 60px 0 20px;
+            background-blend-mode: darken;
         }
 
-        .booking__info a {
-            color: #ffcc00;
-            text-decoration: none;
-        }
+        @media (max-width: 768px) {
+            .booking-container {
+                padding: 25px;
+                margin-top: -30px;
+            }
 
-        .note {
-            font-size: 12px;
-            margin-top: 15px;
+            .booking-section {
+                padding: 60px 0;
+            }
         }
     </style>
 </head>
 
-<body id="top">
-
-<!--
-  - #HEADER
--->
-
-<header class="header" data-header>
-
-    <div class="overlay" data-overlay></div>
-
-    <div class="header-top">
+<body>
+<!-- Header -->
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
         <div class="container">
-
-            <a href="tel:+01123456790" class="helpline-box">
-
-                <div class="icon-box">
-                    <ion-icon name="call-outline"></ion-icon>
-                </div>
-
-                <div class="wrapper">
-                    <p class="helpline-title">For Further Inquires :</p>
-
-                    <p class="helpline-number">+01 (123) 4567 90</p>
-                </div>
-
+            <a class="navbar-brand" href="CustomerDashboard.html">
+                <h1>TravelElse</h1>
             </a>
 
-            <a href="CustomerDashboard.html" class="logo logo-hotel">
-                <img src="./assets/images/HotelLogo.png" alt="Tourly logo" class="logo-hotel">
-            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <div class="header-btn-group">
-
-                <button class="search-btn" aria-label="Search">
-                    <ion-icon name="search"></ion-icon>
-                </button>
-
-                <button class="nav-open-btn" aria-label="Open Menu" data-nav-open-btn>
-                    <ion-icon name="menu-outline"></ion-icon>
-                </button>
-
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="CustomerDashboard.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stays">Stays</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact Us</a>
+                    </li>
+                </ul>
             </div>
-
         </div>
-    </div>
-
-
+    </nav>
 </header>
 
-
-<main>
-    <article>
-
-
-        <section class="booking">
-
-            <div class="booking__container">
-                <h2>Enter Your Details</h2>
-
-                <div class="booking__form-container">
-                    <form action="#" method="POST" class="booking__form">
-
-                        <div class="form__row">
-                            <div class="form__group">
-                                <label for="name">Full Name:</label>
-                                <input type="text" id="name" name="name" required placeholder="Enter your full name">
-                            </div>
-
-                            <div class="form__group">
-                                <label for="email">Email Address:</label>
-                                <input type="email" id="email" name="email" required placeholder="Enter your email">
-                            </div>
-                        </div>
-
-                        <div class="form__row">
-                            <div class="form__group">
-                                <label for="phone">Phone Number:</label>
-                                <input type="tel" id="phone" name="phone" required
-                                       placeholder="Enter your phone number">
-                            </div>
-
-                        </div>
-
-
-                        <div class="form__group">
-                            <label for="message">Additional Requests:</label>
-                            <textarea id="message" name="message" rows="4"
-                                      placeholder="Enter any special requests or preferences"></textarea>
-                        </div>
-
-                        <div class="form-footer">
-                            <p class="price-info"> Secure your booking now for just...</p>
-                            <button type="submit" id="ConfirmBooking" class="btn btn-primary">Confirm Booking</button>
-                        </div>
-                    </form>
-                </div>
-
-
-            </div>
-        </section>
-
-
-        <!--
-          - #CTA
-        -->
-
-        <section class="cta" id="contact">
-            <div class="container">
-
-                <div class="cta-content">
-                    <p class="section-subtitle">Call To Action</p>
-
-                    <h2 class="h2 section-title">Ready For Unforgatable Travel. Remember Us!</h2>
-
-                    <p class="section-text">
-                        Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque
-                        laudantium. Sit ornare
-                        mollitia tenetur, aptent.
-                    </p>
-                </div>
-
-                <button class="btn btn-secondary">Contact Us !</button>
-
-            </div>
-        </section>
-
-    </article>
-</main>
-
-
-<!--
-  - #FOOTER
--->
-
-<footer class="footer">
-
-    <div class="footer-top">
-        <div class="container">
-
-            <div class="footer-brand">
-
-                <a href="#" class="logo">
-                    <img src="./assets/images/HotelLogo.png" alt="Tourly logo">
-                </a>
-
-                <p class="footer-text">
-                    Urna ratione ante harum provident, eleifend, vulputate molestiae proin fringilla, praesentium magna
-                    conubia
-                    at
-                    perferendis, pretium, aenean aut ultrices.
-                </p>
-
-            </div>
-
-            <div class="footer-contact">
-
-                <h4 class="contact-title">Contact Us</h4>
-
-                <p class="contact-text">
-                    Feel free to contact and reach us !!
-                </p>
-
-                <ul>
-
-                    <li class="contact-item">
-                        <ion-icon name="call-outline"></ion-icon>
-
-                        <a href="tel:+01123456790" class="contact-link">+01 (123) 4567 90</a>
-                    </li>
-
-                    <li class="contact-item">
-                        <ion-icon name="mail-outline"></ion-icon>
-
-                        <a href="mailto:info.tourly.com" class="contact-link">SmartHotelBooking@gmail.com</a>
-                    </li>
-
-                    <li class="contact-item">
-                        <ion-icon name="location-outline"></ion-icon>
-
-                        <address>Sri Lanka</address>
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <div class="footer-form">
-
-                <p class="formm-text">
-                    Subscribe our newsletter for more update & news !!
-                </p>
-
-                <form action="" class="form-wrapper">
-                    <input type="email" name="email" class="input-field" placeholder="Enter Your Email" required>
-
-                    <button type="submit" class="btn btn-secondary">Subscribe</button>
-                </form>
-
-            </div>
-
+<div class="container my-4">
+    <!-- Booking Section -->
+    <section class="booking-section mb-5">
+        <div class="container text-center">
+            <h2 class="display-4 fw-bold mb-4">Complete Your Booking</h2>
+            <p class="lead mb-4">Just a few more details to secure your perfect stay</p>
         </div>
+    </section>
+
+    <!-- Booking Form -->
+    <div class="booking-container mb-5">
+        <h3 class="text-center mb-4">Enter Your Details</h3>
+
+        <div class="booking-info-card text-center">
+            <h4><i class="fas fa-calendar-check me-2"></i>Booking Details</h4>
+            <p class="mb-1">Check-in: <span id="checkin-display"></span></p>
+            <p>Check-out: <span id="checkout-display"></span></p>
+        </div>
+
+        <form class="booking-form">
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" class="form-control form-control-lg" id="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control form-control-lg" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control form-control-lg" id="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="guests" class="form-label">Number of Guests</label>
+                    <select class="form-select form-select-lg" id="guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5+ Guests</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="message" class="form-label">Special Requests</label>
+                <textarea class="form-control form-control-lg" id="message" rows="4" placeholder="Any special requests or preferences"></textarea>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="price-highlight mb-3">Secure your booking now</p>
+                <button type="button" id="ConfirmBooking" class="btn btn-primary btn-lg px-5">
+                    <i class="fas fa-check-circle me-2"></i>Confirm Booking
+                </button>
+            </div>
+        </form>
     </div>
 
-    <div class="footer-bottom">
-        <div class="container">
-
-            <p class="copyright">
-                &copy; 2025 <a href="">Smart Hotel Booking</a>. All rights reserved
+    <!-- CTA Section -->
+    <section class="cta-section mb-5">
+        <div class="container text-center">
+            <p class="text-info mb-1">Need Assistance?</p>
+            <h2 class="fw-bold mb-3">Ready For Unforgettable Travel</h2>
+            <p class="mb-4 mx-auto" style="max-width: 600px;">
+                Our travel experts are here to help you plan your perfect getaway. Contact us for personalized recommendations and special offers.
             </p>
+            <button class="btn btn-outline-light btn-lg">Contact Us</button>
+        </div>
+    </section>
+</div>
 
-            <ul class="footer-bottom-list">
+<!-- Footer -->
+<footer class="mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h3 class="text-white mb-3">TravelElse</h3>
+                <p class="text-light">
+                    Providing exceptional hotel booking experiences with a wide selection of properties across Sri Lanka.
+                </p>
+            </div>
 
-                <li>
-                    <a href="#" class="footer-bottom-link">Privacy Policy</a>
-                </li>
+            <div class="col-lg-4 mb-4">
+                <h4 class="text-white mb-3">Contact Us</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-phone me-2 text-light"></i>
+                        <a href="tel:+01123456790" class="text-light text-decoration-none">+01 (123) 4567 90</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-envelope me-2 text-light"></i>
+                        <a href="mailto:info.tourly.com" class="text-light text-decoration-none">TravelElse@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt me-2 text-light"></i>
+                        <span class="text-light">Sri Lanka</span>
+                    </li>
+                </ul>
+            </div>
 
-                <li>
-                    <a href="#" class="footer-bottom-link">Term & Condition</a>
-                </li>
+            <div class="col-lg-4 mb-4">
+                <h4 class="text-white mb-3">Newsletter</h4>
+                <p class="text-light">Subscribe for updates and offers</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter Your Email" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-                <li>
-                    <a href="#" class="footer-bottom-link">FAQ</a>
-                </li>
+        <hr class="my-4 bg-light">
 
-            </ul>
-
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-light mb-0">&copy; 2025 TravelElse. All rights reserved</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">Privacy</a></li>
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">Terms</a></li>
+                    <li class="list-inline-item"><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+                </ul>
+            </div>
         </div>
     </div>
-
 </footer>
 
-
-<a href="#top" class="go-top" data-go-top>
-    <ion-icon name="chevron-up-outline"></ion-icon>
-</a>
-
-
-<!--
-  - custom js link
--->
-
-<!--
-  - ionicon link
--->
+<!-- Bootstrap & jQuery JS -->
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-        crossorigin="anonymous"></script>
+
+<!-- Your existing JavaScript code -->
 <script>
     $(document).ready(function () {
-
         let token = localStorage.getItem("jwtToken");
         if (!token) {
             alert("You are not logged in!");
@@ -418,6 +311,14 @@
         let checkout = localStorage.getItem("checkout");
         let Userid;
         let roomId;
+
+        // Display checkin/checkout dates
+        if (checkin) {
+            $("#checkin-display").text(new Date(checkin).toLocaleDateString());
+        }
+        if (checkout) {
+            $("#checkout-display").text(new Date(checkout).toLocaleDateString());
+        }
 
         // ✅ Get roomId from URL
         function getQueryParams() {
@@ -463,9 +364,8 @@
         });
 
         $("#ConfirmBooking").click(function () {
-
             if (!$("#phone").val() || !$("#name").val() || !$("#email").val()) {
-                alert("Please fill in all fields.");
+                alert("Please fill in all required fields.");
                 return;
             }
 
@@ -489,22 +389,19 @@
                 success: (res) => {
                     console.log("Booking Response:", res);
                     if (res.statusCode === 200) {
-                        alert("Booking successful.");
-                        location.href = "CustomerDashboard.html";
+                        alert("Booking successful!");
+                        window.location.href = "CustomerDashboard.html";
                     } else {
                         alert("Booking failed: " + res.message);
                     }
                 },
                 error: (error) => {
                     console.log("Error creating booking:", error);
-                    alert("Failed to create booking.");
+                    alert("Failed to create booking. Please try again.");
                 }
             });
         });
     });
-
-
 </script>
 </body>
-
 </html>

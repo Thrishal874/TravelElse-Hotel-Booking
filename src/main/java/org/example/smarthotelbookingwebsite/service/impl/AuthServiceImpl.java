@@ -1,6 +1,5 @@
 package org.example.smarthotelbookingwebsite.service.impl;
 
-import org.example.smarthotelbookingwebsite.config.WebSecurityConfig;
 import org.example.smarthotelbookingwebsite.entity.User;
 import org.example.smarthotelbookingwebsite.repo.UserRepository;
 import org.example.smarthotelbookingwebsite.service.AuthService;

@@ -14,5 +14,5 @@ public interface PaymentService {
 
     List<PaymentDTO> getAll();
 
-     List<Payment> getPaymentsByHotelId(Long hotelId);
+    List<Payment> getPaymentsByHotelId(Long hotelId);
 }

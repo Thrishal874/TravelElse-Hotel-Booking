@@ -27,7 +27,7 @@ public class RoomController {
     }
     @PostMapping("/save")
     @PreAuthorize("hasAnyAuthority('ADMIN','Manager')")
-    public ResponseEntity<ResponseDTO> saveRoom(@RequestBody @Valid RoomDTO roomDTO,@RequestHeader("Authorization") String token) {
+    public ResponseEntity<ResponseDTO> saveRoom(@RequestBody @Valid RoomDTO roomDTO, @RequestHeader("Authorization") String token) {
         System.out.println("hotelID"+" "+roomDTO.getHotelID());
         System.out.println(roomDTO.getImage1());
         System.out.println(roomDTO.getImage2());

@@ -6,250 +6,613 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Hotel Dashboard</title>
-    <!-- ======= Styles ====== -->
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="./css/AdminHotel.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        .fa-power-off{
-            font-size: 22px;
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --info: #0dcaf0;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== Sidebar Styles ========== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--primary) 0%, #0a58ca 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: white;
+        }
+
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left-color: white;
+        }
+
+        .sidebar-icon {
+            margin-right: 15px;
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* ========== Main Content Styles ========== */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .topbar {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .search-box {
             position: relative;
-            bottom: 6px;
+            max-width: 300px;
+        }
+
+        .search-box input {
+            padding-left: 40px;
+            border-radius: 20px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* ========== Content Styles ========== */
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background: #0b5ed7;
+            transform: translateY(-2px);
+        }
+
+        /* ========== Table Styles ========== */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            padding: 15px;
+            border-top: none;
+            color: var(--dark);
+        }
+
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .hotel-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            margin-right: 5px;
+        }
+
+        /* ========== Modal Styles ========== */
+        .modal-header {
+            background-color: var(--primary);
+            color: white;
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        .file-upload {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .file-upload-icon {
+            font-size: 24px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Responsive Styles ========== */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                transform: translateX(0);
+            }
+
+            .sidebar-title {
+                display: none;
+            }
+
+            .sidebar-header img {
+                max-width: 50px;
+            }
+
+            .main-content {
+                margin-left: 80px;
+            }
+
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 15px;
+            }
+
+            .sidebar-icon {
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar.active {
+                width: 280px;
+                transform: translateX(0);
+            }
+
+            .sidebar.active .sidebar-title {
+                display: block;
+            }
+
+            .sidebar.active .sidebar-menu a {
+                justify-content: flex-start;
+                padding: 15px 20px;
+            }
+
+            .sidebar.active .sidebar-icon {
+                margin-right: 15px;
+            }
+
+            .content-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .action-buttons {
+                width: 100%;
+                justify-content: space-between;
+            }
         }
     </style>
 </head>
 
 <body>
-<!-- =============== Navigation ================ -->
-<div class="Container">
-    <div class="navigation">
-        <ul style="padding-left: 0">
-        <li>
-            <a href="#">
-                        <span class="icon">
-                            <img style="width: 262px;height: 66px" src="assets/images/HotelLogo.png">
-                        </span>
-            </a>
-            </li>
+<div class="dashboard-container">
+    <!-- =============== Navigation ================ -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>TravelElse</h1>
+        </div>
 
+        <ul class="sidebar-menu">
             <li>
                 <a href="AdminDashBoard.html">
-                        <span class="icon">
-                            <ion-icon name="home-outline"></ion-icon>
-                        </span>
-                    <span class="title">Dashboard</span>
+                    <span class="sidebar-icon"><ion-icon name="home-outline"></ion-icon></span>
+                    <span class="sidebar-title">Dashboard</span>
                 </a>
             </li>
 
             <li>
                 <a href="AdminCustomer.html">
-                        <span class="icon">
-                            <ion-icon name="people-outline"></ion-icon>
-                        </span>
-                    <span class="title">Customers</span>
+                    <span class="sidebar-icon"><ion-icon name="people-outline"></ion-icon></span>
+                    <span class="sidebar-title">Customers</span>
                 </a>
             </li>
 
             <li>
-                <a href="AdminHotel.html">
-                    <span class="icon">
-                        <ion-icon name="business-outline"></ion-icon> <!-- Best for hotels -->
-                    </span>
-                    <span class="title">Hotels</span>
+                <a href="AdminHotel.html" class="active">
+                    <span class="sidebar-icon"><ion-icon name="business-outline"></ion-icon></span>
+                    <span class="sidebar-title">Hotels</span>
                 </a>
             </li>
 
             <li>
                 <a href="AdminRoom.html">
-                        <span class="icon">
-                            <ion-icon name="bed-outline"></ion-icon>
-                        </span>
-                    <span class="title">Rooms</span>
+                    <span class="sidebar-icon"><ion-icon name="bed-outline"></ion-icon></span>
+                    <span class="sidebar-title">Rooms</span>
                 </a>
             </li>
+
             <li>
-                <a href="#">
-            <span class="icon">
-                     <ion-icon name="calendar-outline"></ion-icon>
-             </span>
-                    <span class="title">Bookings</span>
+                <a href="AdminBooking.html">
+                    <span class="sidebar-icon"><ion-icon name="calendar-outline"></ion-icon></span>
+                    <span class="sidebar-title">Bookings</span>
                 </a>
             </li>
+
             <li>
                 <a href="AdminPayment.html">
-                        <span class="icon">
-                            <ion-icon name="card-outline"></ion-icon>
-                        </span>
-                    <span class="title">Payment</span>
+                    <span class="sidebar-icon"><ion-icon name="card-outline"></ion-icon></span>
+                    <span class="sidebar-title">Payments</span>
                 </a>
             </li>
+
             <li>
                 <a href="#" onclick="logout()">
-                        <span class="icon">
-                            <i class="fas fa-power-off"></i> <!-- Logout icon -->
-                        </span>
-                    <span class="title">Sign Out</span>
+                    <span class="sidebar-icon"><i class="fas fa-power-off"></i></span>
+                    <span class="sidebar-title">Sign Out</span>
                 </a>
             </li>
         </ul>
     </div>
-    <!-- ========================= Main ==================== -->
-    <div class="main">
+
+    <!-- ========================= Main Content ==================== -->
+    <div class="main-content">
         <div class="topbar">
-            <div class="toggle">
+            <button class="toggle-btn" id="sidebarToggle">
                 <ion-icon name="menu-outline"></ion-icon>
-            </div>
-
-            <div class="user">
-<!--                <img src="assets/imgs/customer01.jpg" alt="">-->
-            </div>
-        </div>
-        <div class="Container">
-            <h1 style="padding-top: 40px">Hotel Management</h1>
-            <button type="button" class="add-btn" style="margin-top: 38px;margin-right: 10px;border-radius: 5px"
-                    data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo"
-            >Add Hotel
             </button>
-            <label>
-                <input type="text" style="height: 40px ;border-radius: 10px" placeholder="  Search Hotel"
-                       onkeyup="searchCustomer()" id="search">
-                <ion-icon name="search-outline"></ion-icon>
-            </label>
-            <div class="">
-                <div class="container">
-                    <table class="table table-hover">
-                        <thead>
-                        <tr style="padding-bottom: 10px;border: 2px solid black " >
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Location</th>
-                            <th>Description</th>
-                            <th>Amenities</th>
-                            <th>PhoneNumber</th>
-                            <th>ManagerID</th>
-                            <th>Image</th>
-                            <th>Actions</th>
-                        </tr>
-                        </thead>
 
-                        <tbody id="HotelTable">
-
-                        </tbody>
-                    </table>
-                </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" class="form-control" placeholder="Search Hotel" id="search" onkeyup="searchCustomer()">
             </div>
-        </div>
-        <!--        <img src="http://localhost:8080/assets/images/{imageFileName}" alt="Hotel Image">-->
 
-
-        <!--        Add New Hotel-->
-
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Hotel</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="name" placeholder="Enter HotelName">
-                            </div>
-                            <div class="mb-3">
-                                <input type="email" class="form-control" id="location" placeholder="Enter Location">
-                            </div>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="description"
-                                       placeholder="Enter description">
-                            </div>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="amenities" placeholder="Enter Facalities">
-                            </div>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" id="PhoneNumber"
-                                       placeholder="Enter PhoneNumber">
-                            </div>
-                            <div class="mb-3">
-                                <label for="UserID" class="form-label">Select Manager</label>
-                                <select class="form-select" id="UserID" required>
-                                    <option selected disabled>Choose a Manager</option>
-                                </select>
-                            </div>
-                            <input type="file" id="imageUpload" accept="image/*">
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" id="btnSave">Save Hotel</button>
-                    </div>
-                </div>
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <span>Admin</span>
             </div>
         </div>
 
-        <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="exampleModalLabel">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="updateModalLabel">Update Hotel</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form>
-                            <form>
-                                <div class="mb-3">
-                                    <input type="text" class="form-control" id="Update_name"
-                                           placeholder="Enter HotelName">
-                                </div>
-                                <div class="mb-3">
-                                    <input type="email" class="form-control" id="Update_location"
-                                           placeholder="Enter Location">
-                                </div>
-                                <div class="mb-3">
-                                    <input type="text" class="form-control" id="Update_description"
-                                           placeholder="Enter description">
-                                </div>
-                                <div class="mb-3">
-                                    <input type="text" class="form-control" id="Update_amenities"
-                                           placeholder="Enter Facalities">
-                                </div>
-                                <div class="mb-3">
-                                    <input type="text" class="form-control" id="Update_PhoneNumber"
-                                           placeholder="Enter PhoneNumber">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="UpdateUserID" class="form-label">Select Manager</label>
-                                    <select class="form-select" id="UpdateUserID" required>
-                                        <option selected disabled>Choose a Manager</option>
-                                    </select>
-                                </div>
-                                <input type="file" id="Update_imageUpload" accept="image/*">
-                            </form>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" id="btnUpdate">Update Hotel</button>
-                    </div>
-                </div>
+        <div class="content-header">
+            <h1 class="page-title">Hotel Management</h1>
+            <div class="action-buttons">
+                <button type="button" class="btn btn-add" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    <i class="fas fa-plus me-2"></i>Add Hotel
+                </button>
             </div>
         </div>
 
-
+        <div class="table-container">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Description</th>
+                        <th>Amenities</th>
+                        <th>Phone Number</th>
+                        <th>Manager ID</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="HotelTable">
+                    <!-- Hotels will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>
-</div>
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<!-- =========== Scripts =========  -->
-<script src="./js/AdminDashboard.js"></script>
 
-<!-- ====== ionicons ======= -->
+<!-- Add Hotel Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Hotel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Hotel Name</label>
+                            <input type="text" class="form-control" id="name" placeholder="Enter Hotel Name">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" placeholder="Enter Location">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" rows="3" placeholder="Enter description"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="amenities" class="form-label">Amenities</label>
+                        <input type="text" class="form-control" id="amenities" placeholder="Enter Facilities">
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="PhoneNumber" class="form-label">Phone Number</label>
+                            <input type="text" class="form-control" id="PhoneNumber" placeholder="Enter Phone Number">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="UserID" class="form-label">Select Manager</label>
+                            <select class="form-select" id="UserID" required>
+                                <option selected disabled>Choose a Manager</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="file-upload">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p class="mb-2">Drag & drop or click to upload hotel image</p>
+                        <input type="file" class="form-control" id="imageUpload" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="btnSave">Save Hotel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Hotel Modal -->
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Hotel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="Update_name" class="form-label">Hotel Name</label>
+                            <input type="text" class="form-control" id="Update_name" placeholder="Enter Hotel Name">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="Update_location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="Update_location" placeholder="Enter Location">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Update_description" class="form-label">Description</label>
+                        <textarea class="form-control" id="Update_description" rows="3" placeholder="Enter description"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Update_amenities" class="form-label">Amenities</label>
+                        <input type="text" class="form-control" id="Update_amenities" placeholder="Enter Facilities">
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="Update_PhoneNumber" class="form-label">Phone Number</label>
+                            <input type="text" class="form-control" id="Update_PhoneNumber" placeholder="Enter Phone Number">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="UpdateUserID" class="form-label">Select Manager</label>
+                            <select class="form-select" id="UpdateUserID" required>
+                                <option selected disabled>Choose a Manager</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="file-upload">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p class="mb-2">Drag & drop or click to upload new hotel image</p>
+                        <input type="file" class="form-control" id="Update_imageUpload" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="btnUpdate">Update Hotel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap & jQuery JS -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+<!-- Icons -->
 <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+<!-- Your JavaScript Code -->
 <script>
     $(document).ready(function () {
-
         let token = localStorage.getItem("jwtToken");
         if (!token) {
             alert("You are not logged in!");
@@ -257,6 +620,12 @@
             return;
         }
 
+        // Toggle sidebar on mobile
+        $("#sidebarToggle").click(function() {
+            $(".sidebar").toggleClass("active");
+        });
+
+        // Load managers for dropdown
         $.ajax({
             url: "http://localhost:8080/api/v1/user/getAll",
             method: "GET",
@@ -264,7 +633,6 @@
                 "Authorization": "Bearer " + token
             },
             contentType: "application/json",
-
             success: (res) => {
                 if (!res.data || !Array.isArray(res.data)) {
                     console.error("Invalid response data:", res);
@@ -287,18 +655,84 @@
                 alert("Error fetching user data. Please try again.");
             }
         });
+
+        // Load hotels
+        loadHotels();
     });
+
+    function loadHotels() {
+        let imageUrl = "assets/images/";
+
+        $.ajax({
+            url: "http://localhost:8080/api/v1/hotel/getAll",
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${localStorage.getItem("jwtToken")}`
+            },
+            contentType: "application/json",
+            success: (res) => {
+                let table = $('#HotelTable');
+                table.empty();
+
+                if (!res.data || res.data.length === 0) {
+                    table.append(`
+                            <tr>
+                                <td colspan="9" class="text-center py-4">
+                                    <div class="text-muted">No hotels found</div>
+                                </td>
+                            </tr>
+                        `);
+                    return;
+                }
+
+                res.data.forEach((hotel) => {
+                    let image = imageUrl + hotel.image;
+
+                    table.append(`
+                            <tr>
+                                <td>${hotel.id}</td>
+                                <td>${hotel.name}</td>
+                                <td>${hotel.location}</td>
+                                <td>${hotel.description}</td>
+                                <td>${hotel.amenities}</td>
+                                <td>${hotel.phoneNumber}</td>
+                                <td>${hotel.userId}</td>
+                                <td>
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7VRBCnZEksjwCrmLmScwfJOckOhC6HKNqTA&s" class="hotel-image" alt="Hotel Image"
+                                    onerror="this.onerror=null; this.src='assets/images/default.jpg';">
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-primary btn-action"
+                                        data-bs-toggle="modal" data-bs-target="#updateModal"
+                                        onclick="edit('${hotel.id}', '${hotel.name}', '${hotel.location}', '${hotel.description}', '${hotel.amenities}', '${hotel.phoneNumber}', '${hotel.image}', '${hotel.userId}')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-action"
+                                        onclick="deleteHotel('${hotel.id}')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        `);
+                });
+            },
+            error: (error) => {
+                console.error("AJAX Error:", error);
+                alert("Something went wrong while fetching hotels.");
+            }
+        });
+    }
 
     $('#btnSave').click(function () {
         let name = $("#name").val().trim();
         let locationn = $("#location").val().trim();
         let description = $("#description").val().trim();
-        let amenities =  $("#amenities").val().trim();
+        let amenities = $("#amenities").val().trim();
         let phoneNumber = $("#PhoneNumber").val().trim();
         let userID = $("#UserID").val().trim();
-        let imageInput = $("#imageUpload")[0]; // Get the file input element
-        let fileName = imageInput.files.length > 0 ? imageInput.files[0].name : null; // Extract file name
-            console.log(userID);
+        let imageInput = $("#imageUpload")[0];
+        let fileName = imageInput.files.length > 0 ? imageInput.files[0].name : null;
+
         if (!name || !locationn || !description || !amenities || !phoneNumber || !userID) {
             alert("Please fill in all the required fields.");
             return;
@@ -323,7 +757,8 @@
             success: (res) => {
                 if (res.message === "Hotel Saved Successfully") {
                     alert("Hotel added successfully");
-                    location.reload();
+                    $("#exampleModal").modal("hide");
+                    loadHotels();
                 } else {
                     alert("Failed: " + (res.message || "Unknown error"));
                 }
@@ -333,52 +768,6 @@
                 alert("Something went wrong");
             }
         });
-    });
-    let imageUrl = "assets/images/";
-
-    $.ajax({
-        url: "http://localhost:8080/api/v1/hotel/getAll",
-        method: "GET",
-        headers: {
-            "Authorization": `Bearer ${localStorage.getItem("jwtToken")}`
-        },
-        contentType: "application/json",
-        success: (res) => {
-            let table = $('#HotelTable');
-            table.empty();
-
-            res.data.forEach((hotel) => {
-                let image = imageUrl + hotel.image; // Construct the correct image path
-
-                table.append(`
-                <tr>
-                    <td>${hotel.id}</td>
-                    <td>${hotel.name}</td>
-                    <td>${hotel.location}</td>
-                    <td>${hotel.description}</td>
-                    <td>${hotel.amenities}</td>
-                    <td>${hotel.phoneNumber}</td>
-                    <td>${hotel.userId}</td>
-                    <td>
-                        <img src="${image}" width="100" height="100" alt="Hotel Image"
-                        onerror="this.onerror=null; this.src='assets/images/default.jpg';">
-                    </td>
-                    <td class="text-center">
-                        <button type="button" class="btn btn-danger"
-                        data-bs-toggle="modal" data-bs-target="#updateModal"
-                        onclick="edit('${hotel.id}', '${hotel.name}', '${hotel.location}', '${hotel.description}', '${hotel.amenities}', '${hotel.phoneNumber}', '${hotel.image}')">
-                            Edit
-                        </button>
-                        <button type="button" class="btn btn-warning" onclick="deleteHotel('${hotel.id}')">Delete</button>
-                    </td>
-                </tr>
-            `);
-            });
-        },
-        error: (error) => {
-            console.error("AJAX Error:", error);
-            alert("Something went wrong while fetching hotels.");
-        }
     });
 
     function searchCustomer() {
@@ -399,25 +788,15 @@
         }
     }
 
-
-    const edit = (HotelID, HotelName, HotelLocation, HotelDescription, HotelAmenities, HotelPhoneNumber, HotelImage) => {
-        // Set input values
+    const edit = (HotelID, HotelName, HotelLocation, HotelDescription, HotelAmenities, HotelPhoneNumber, HotelImage, HotelUserID) => {
         $("#Update_name").val(HotelName);
         $("#Update_location").val(HotelLocation);
         $("#Update_description").val(HotelDescription);
         $("#Update_amenities").val(HotelAmenities);
         $("#Update_PhoneNumber").val(HotelPhoneNumber);
-        $("UpdateUserID").val(HotelID);
-
-        // Show current image
-        $("#Update_currentImage").attr("src", imageUrl + HotelImage).on("error", function () {
-            $(this).attr("src", "assets/images/default.jpg");
-        });
-
-        // Clear file input
+        $("#UpdateUserID").val(HotelUserID);
         $("#Update_imageUpload").val("");
 
-        // Update button click event
         $("#btnUpdate").off("click").on("click", function () {
             let fileInput = document.getElementById("Update_imageUpload");
             let hotelData = {
@@ -427,21 +806,18 @@
                 amenities: $("#Update_amenities").val(),
                 phoneNumber: $("#Update_PhoneNumber").val(),
                 userID: $("#UpdateUserID").val(),
-                image: HotelImage // Default to existing image
+                image: HotelImage
             };
 
             if (fileInput.files.length > 0) {
-                // Extract only filename
                 let fileName = fileInput.files[0].name;
                 hotelData.image = fileName;
             }
 
-            // Send update request
             updateHotel(HotelID, hotelData);
         });
     };
 
-    // Function to send AJAX request
     const updateHotel = (HotelID, hotelData) => {
         $.ajax({
             url: "http://localhost:8080/api/v1/hotel/update/" + HotelID,
@@ -454,7 +830,7 @@
             success: (res) => {
                 alert("Hotel updated successfully!");
                 $("#updateModal").modal("hide");
-                location.reload(); // Refresh the page to reflect changes
+                loadHotels();
             },
             error: (error) => {
                 console.error(error);
@@ -464,7 +840,7 @@
     };
 
     const deleteHotel = (id) => {
-        if (confirm("Are you sure you want to delete this booking?")) {
+        if (confirm("Are you sure you want to delete this hotel?")) {
             $.ajax({
                 url: `http://localhost:8080/api/v1/hotel/delete/${id}`,
                 method: "DELETE",
@@ -474,7 +850,7 @@
                 success: (res) => {
                     if (res.statusCode === 200) {
                         alert("Hotel deleted successfully");
-                        location.reload(); // Reload the page to update the table
+                        loadHotels();
                     } else {
                         alert("Failed: " + (res.message || "Unknown error"));
                     }
@@ -486,19 +862,12 @@
             });
         }
     };
+
     function logout() {
         localStorage.removeItem("jwtToken");
         alert("Logged out successfully");
         window.location.href = "Login.html";
     }
-
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossOrigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-        integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-        crossorigin="anonymous"></script>
-
 </body>
 </html>
